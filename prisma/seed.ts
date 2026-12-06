@@ -40,7 +40,19 @@ async function main() {
     {
       email: "vice-presidente@brigadecoeursolidaire.org",
       name: "AWUTEY Kafui",
-      role: "FINANCE",
+      role: "TREASURER",
+      passwordHash: adminPassword,
+    },
+    {
+      email: "tresorier@brigadecoeursolidaire.org",
+      name: "Trésorier — Brigade Cœur Solidaire",
+      role: "TREASURER",
+      passwordHash: adminPassword,
+    },
+    {
+      email: "administration@brigadecoeursolidaire.org",
+      name: "Chargé Pôle Administration",
+      role: "ADMINISTRATION",
       passwordHash: adminPassword,
     },
   ];

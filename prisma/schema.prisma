@@ -176,16 +176,31 @@ model AuditLog {
 }
 
 model Member {
-  id           String   @id @default(cuid())
-  fullName     String
-  email        String   @unique
-  phone        String?
-  memberType   String   @default("VOLUNTEER") // VOLUNTEER, DONOR, BOTH
-  pole         String?
-  passwordHash String
-  missionsCount Int     @default(0)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id               String               @id @default(cuid())
+  fullName         String
+  email            String               @unique
+  phone            String?
+  memberType       String               @default("VOLUNTEER") // VOLUNTEER, DONOR, BOTH
+  pole             String?
+  weeklyCommitment Boolean              @default(true) // Engagement 500 FCFA/semaine
+  passwordHash     String
+  missionsCount    Int                  @default(0)
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  contributions    WeeklyContribution[]
+}
+
+model WeeklyContribution {
+  id            String   @id @default(cuid())
+  memberId      String
+  member        Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  weekLabel     String   // e.g. "2026-W49"
+  amount        Int      @default(500) // 500 FCFA / semaine
+  paymentMethod String   @default("MOBILE_MONEY") // MOBILE_MONEY, CASH
+  status        String   @default("PAID") // PAID, PENDING
+  recordedBy    String?
+  notes         String?
+  paidAt        DateTime @default(now())
 }
 
 model Sponsorship {

@@ -26,7 +26,7 @@ export async function GET() {
     return NextResponse.json({ member: null }, { status: 401 });
   }
 
-  const [donations, sponsorships, eventRegs, volunteerRecord] = await Promise.all([
+  const [donations, sponsorships, eventRegs, volunteerRecord, contributions] = await Promise.all([
     prisma.donation.findMany({
       where: { donorEmail: member.email },
       orderBy: { createdAt: "desc" },
@@ -44,7 +44,14 @@ export async function GET() {
       where: { email: member.email },
       orderBy: { createdAt: "desc" },
     }),
+    prisma.weeklyContribution.findMany({
+      where: { memberId: member.id },
+      orderBy: { paidAt: "desc" },
+    }),
   ]);
+
+  const paidContributions = contributions.filter((c) => c.status === "PAID");
+  const totalWeeklyPaid = paidContributions.reduce((sum, c) => sum + c.amount, 0);
 
   // Dynamic authentic recognition badges
   const badges = [
@@ -91,6 +98,9 @@ export async function GET() {
     sponsorships,
     eventRegistrations: eventRegs,
     volunteerStatus: volunteerRecord?.status || null,
+    contributions,
+    totalWeeklyPaid,
+    weeksPaidCount: paidContributions.length,
     badges,
   });
 }

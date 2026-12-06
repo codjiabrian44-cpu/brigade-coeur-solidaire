@@ -198,6 +198,51 @@ export const OFFICIAL_DOCUMENTS = [
     summaryEn:
       "Grants official management approval for the donation handover ceremony at Orphelinat La Cité des Anges (held November 22, 2026).",
   },
+  {
+    id: "doc-statuts",
+    titleFr: "Statuts de l'Association Brigade Cœur Solidaire",
+    titleEn: "Bylaws / Statutes of Brigade Cœur Solidaire",
+    issuerFr: "Bureau Exécutif — Loi du 1er juillet 1901 (Bénin)",
+    issuerEn: "Executive Board — Nonprofit Law (Benin)",
+    date: "2026 (Prêt à signature)",
+    categoryFr: "Document juridique",
+    categoryEn: "Legal Document",
+    url: "/documents/statuts_brigade_coeur_solidaire.pdf",
+    summaryFr:
+      "Définit l'objet humanitaire, le siège, la cotisation hebdomadaire de 500 FCFA, l'organisation du Bureau Exécutif et la transparence financière.",
+    summaryEn:
+      "Defines humanitarian mission, headquarters, 500 XOF weekly dues, Executive Board governance, and financial transparency.",
+  },
+  {
+    id: "doc-pv",
+    titleFr: "Procès-Verbal du Bureau Exécutif & AG Constitutive",
+    titleEn: "Executive Board & Founding Assembly Minutes",
+    issuerFr: "Assemblée Générale Constitutive — Brigade Cœur Solidaire",
+    issuerEn: "Founding Assembly — Brigade Cœur Solidaire",
+    date: "2026 (Prêt à signature)",
+    categoryFr: "Document juridique",
+    categoryEn: "Legal Document",
+    url: "/documents/pv_bureau_executif_brigade_coeur_solidaire.pdf",
+    summaryFr:
+      "Constate la création officielle, l'adoption des statuts/règlement intérieur et l'élection du Bureau Exécutif pour les démarches officielles.",
+    summaryEn:
+      "Records official founding, adoption of statutes/internal rules, and election of the Executive Board for official filings.",
+  },
+  {
+    id: "doc-reglement",
+    titleFr: "Règlement Intérieur — Brigade Cœur Solidaire",
+    titleEn: "Internal Regulations — Brigade Cœur Solidaire",
+    issuerFr: "Bureau Exécutif — Brigade Cœur Solidaire",
+    issuerEn: "Executive Board — Brigade Cœur Solidaire",
+    date: "2026 (Prêt à signature)",
+    categoryFr: "Document juridique",
+    categoryEn: "Legal Document",
+    url: "/documents/reglement_interieur_brigade_coeur_solidaire.pdf",
+    summaryFr:
+      "Précise la charte éthique, les modalités de suivi de la cotisation de 500 FCFA/semaine, le rôle des pôles et la discipline associative.",
+    summaryEn:
+      "Details ethics charter, 500 XOF weekly dues tracking, operational hubs, and associative discipline.",
+  },
 ];
 
 // Only verified official statement from the signed Oct 23, 2026 attestation

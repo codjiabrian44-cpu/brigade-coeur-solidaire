@@ -216,6 +216,16 @@ export default function VolunteerPage() {
                 />
               </div>
 
+              <label className="flex items-start gap-2.5 rounded-xl border border-[#E11D48]/30 bg-[#FFF1F2] p-3.5 text-xs text-neutral-800 dark:bg-[#E11D48]/10 dark:text-neutral-200">
+                <input type="checkbox" required className="mt-0.5 h-4 w-4 accent-[#E11D48]" />
+                <span>
+                  {t(
+                    "Je m'engage, en tant que membre bénévole de la Brigade Cœur Solidaire, à verser la cotisation hebdomadaire de 500 FCFA chaque semaine pour soutenir les actions de la communauté.",
+                    "I commit, as a volunteer member of Brigade Cœur Solidaire, to contributing 500 XOF every week to support community actions."
+                  )}
+                </span>
+              </label>
+
               <div>
                 <label className="text-xs font-bold uppercase text-stone-500">
                   {t("Anti-spam : 2 + 3 = ? *", "Anti-spam: 2 + 3 = ? *")}

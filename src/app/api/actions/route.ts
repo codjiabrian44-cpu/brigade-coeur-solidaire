@@ -74,6 +74,47 @@ export async function POST(req: NextRequest) {
   }
 }
 
+export async function PATCH(req: NextRequest) {
+  const session = await getCurrentSession();
+  if (!session || !hasPermission(session.role, "cms:write")) {
+    return NextResponse.json({ error: "Accès non autorisé." }, { status: 403 });
+  }
+  try {
+    const body = await req.json();
+    const id = String(body.id || "");
+    if (!id) return NextResponse.json({ error: "ID requis." }, { status: 400 });
+
+    const updated = await prisma.action.update({
+      where: { id },
+      data: {
+        ...(body.titleFr ? { titleFr: String(body.titleFr).trim() } : {}),
+        ...(body.titleEn ? { titleEn: String(body.titleEn).trim() } : {}),
+        ...(body.summaryFr ? { summaryFr: String(body.summaryFr).trim() } : {}),
+        ...(body.storyFr ? { storyFr: String(body.storyFr).trim() } : {}),
+        ...(body.location ? { location: String(body.location).trim() } : {}),
+        ...(body.category ? { category: String(body.category).trim() } : {}),
+        ...(body.goodsDistributedFr ? { goodsDistributedFr: String(body.goodsDistributedFr).trim() } : {}),
+        ...(body.beneficiariesCount !== undefined ? { beneficiariesCount: Number(body.beneficiariesCount) } : {}),
+        ...(body.amountCollected !== undefined ? { amountCollected: Number(body.amountCollected) } : {}),
+      },
+    });
+
+    await recordAuditLog({
+      userId: session.userId,
+      userEmail: session.email,
+      action: "UPDATE_ACTION",
+      entity: "Action",
+      entityId: id,
+      details: `Mise à jour : ${updated.titleFr}`,
+    });
+
+    return NextResponse.json({ action: updated });
+  } catch (err) {
+    console.error("Update action error:", err);
+    return NextResponse.json({ error: "Erreur lors de la mise à jour." }, { status: 500 });
+  }
+}
+
 export async function DELETE(req: NextRequest) {
   const session = await getCurrentSession();
   if (!session || !hasPermission(session.role, "cms:write")) {

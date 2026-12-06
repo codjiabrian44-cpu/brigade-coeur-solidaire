@@ -35,6 +35,16 @@ interface MemberDashboard {
     event: { titleFr: string; date: string; location: string };
   }[];
   volunteerStatus: string | null;
+  contributions: {
+    id: string;
+    weekLabel: string;
+    amount: number;
+    paymentMethod: string;
+    status: string;
+    paidAt: string;
+  }[];
+  totalWeeklyPaid: number;
+  weeksPaidCount: number;
   badges: {
     id: string;
     titleFr: string;
@@ -57,8 +67,23 @@ export default function MemberSpacePage() {
     password: "",
     memberType: "VOLUNTEER",
     pole: "TERRAIN",
+    weeklyCommitment: true,
   });
   const [error, setError] = useState("");
+  const [contribNotice, setContribNotice] = useState("");
+
+  const declareWeeklyPayment = async () => {
+    setContribNotice("");
+    const res = await fetch("/api/contributions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount: 500, paymentMethod: "MOBILE_MONEY" }),
+    });
+    if (res.ok) {
+      setContribNotice("Versement de 500 FCFA déclaré ! En attente de validation par le Trésorier.");
+      await loadProfile();
+    }
+  };
 
   const loadProfile = useCallback(async () => {
     setLoading(true);
@@ -194,6 +219,21 @@ export default function MemberSpacePage() {
                     </select>
                   </div>
                 </div>
+                <label className="flex items-start gap-2.5 rounded-xl bg-[#FFF1F2] p-3 text-xs text-neutral-800 dark:bg-[#E11D48]/10 dark:text-neutral-200">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={form.weeklyCommitment}
+                    onChange={(e) => setForm({ ...form, weeklyCommitment: e.target.checked })}
+                    className="mt-0.5 h-4 w-4 accent-[#E11D48]"
+                  />
+                  <span>
+                    {t(
+                      "Je m'engage à verser la cotisation solidaire hebdomadaire de 500 FCFA chaque semaine (suivie par le Trésorier).",
+                      "I commit to contributing the 500 XOF weekly solidarity due (tracked by the Treasurer)."
+                    )}
+                  </span>
+                </label>
               </>
             )}
 
@@ -265,6 +305,48 @@ export default function MemberSpacePage() {
           </button>
         </div>
       </div>
+
+      {/* Weekly 500 FCFA Contribution Tracker */}
+      <section className="mt-10 rounded-3xl border hairline bg-white p-6 sm:p-8 dark:bg-[#141417]">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#E11D48]">
+              {t("COTISATION HEBDOMADAIRE OBLIGATOIRE · 500 FCFA / SEMAINE", "WEEKLY SOLIDARITY DUE · 500 XOF / WEEK")}
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-semibold">
+              {(data.totalWeeklyPaid || 0).toLocaleString("fr-FR")} FCFA{" "}
+              <span className="text-sm font-normal text-neutral-500">
+                ({data.weeksPaidCount || 0} {t("semaines validées", "weeks validated")})
+              </span>
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={declareWeeklyPayment}
+            className="inline-flex items-center justify-center rounded-full bg-[#E11D48] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#BE123C]"
+          >
+            {t("+ Déclarer mes 500 FCFA de la semaine", "+ Declare 500 XOF for this week")}
+          </button>
+        </div>
+        {contribNotice && (
+          <p className="mt-3 rounded-xl bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
+            {contribNotice}
+          </p>
+        )}
+        {(data.contributions || []).length > 0 && (
+          <div className="mt-5 divide-y hairline border-t hairline text-xs">
+            {data.contributions.slice(0, 8).map((c) => (
+              <div key={c.id} className="flex items-center justify-between py-2.5">
+                <span className="font-mono font-semibold">{c.weekLabel}</span>
+                <span>{c.amount.toLocaleString("fr-FR")} FCFA</span>
+                <span className={`font-mono text-[10px] font-semibold uppercase ${c.status === "PAID" ? "text-emerald-600" : "text-amber-600"}`}>
+                  {c.status === "PAID" ? t("Validé", "Validated") : t("En attente", "Pending")}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Recognition Badges */}
       <section className="mt-12">

@@ -14,10 +14,18 @@ export async function POST(req: NextRequest) {
       ? body.memberType
       : "VOLUNTEER";
     const pole = body.pole ? String(body.pole).trim() : null;
+    const weeklyCommitment = Boolean(body.weeklyCommitment);
 
     if (!fullName || !email || password.length < 6) {
       return NextResponse.json(
         { error: "Nom, email et mot de passe (min. 6 caractères) requis." },
+        { status: 400 }
+      );
+    }
+
+    if ((memberType === "VOLUNTEER" || memberType === "BOTH") && !weeklyCommitment) {
+      return NextResponse.json(
+        { error: "Les membres bénévoles doivent s'engager à verser la cotisation hebdomadaire de 500 FCFA." },
         { status: 400 }
       );
     }
@@ -32,7 +40,7 @@ export async function POST(req: NextRequest) {
 
     const passwordHash = await bcrypt.hash(password, 10);
     const member = await prisma.member.create({
-      data: { fullName, email, phone, memberType, pole, passwordHash },
+      data: { fullName, email, phone, memberType, pole, weeklyCommitment, passwordHash },
     });
 
     const token = await createMemberToken({

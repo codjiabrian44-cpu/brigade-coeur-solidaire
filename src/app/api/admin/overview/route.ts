@@ -58,10 +58,39 @@ export async function GET() {
     hasPermission(session.role, "volunteers:read")
       ? prisma.member.findMany({
           orderBy: { createdAt: "desc" },
-          select: { id: true, fullName: true, email: true, memberType: true, pole: true, createdAt: true },
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phone: true,
+            memberType: true,
+            pole: true,
+            weeklyCommitment: true,
+            createdAt: true,
+            contributions: { orderBy: { paidAt: "desc" } },
+          },
         })
       : Promise.resolve([]),
   ]);
+
+  const membersWithContributions = members.map((m) => {
+    const paid = m.contributions.filter((c) => c.status === "PAID");
+    return {
+      id: m.id,
+      fullName: m.fullName,
+      email: m.email,
+      phone: m.phone,
+      memberType: m.memberType,
+      pole: m.pole,
+      weeklyCommitment: m.weeklyCommitment,
+      totalPaid: paid.reduce((s, c) => s + c.amount, 0),
+      weeksPaid: paid.length,
+      pendingContributions: m.contributions.filter((c) => c.status === "PENDING"),
+      contributions: m.contributions,
+    };
+  });
+
+  const totalWeeklyContributions = membersWithContributions.reduce((s, m) => s + m.totalPaid, 0);
 
   const totalCashDonated = donations
     .filter((d) => d.type === "CASH" && d.status === "COMPLETED")
@@ -71,8 +100,10 @@ export async function GET() {
     session,
     stats: {
       totalCashDonated,
+      totalWeeklyContributions,
       donationsCount: donations.length,
       volunteersCount: volunteers.length,
+      membersCount: members.length,
       actionsCount: actions.length,
       articlesCount: articles.length,
       eventsCount: events.length,
@@ -89,6 +120,6 @@ export async function GET() {
     auditLogs,
     users,
     sponsorships,
-    members,
+    members: membersWithContributions,
   });
 }
