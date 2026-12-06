@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sun, Moon, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Menu, X, Sun, Moon, ArrowUpRight, ShieldCheck, User, ChevronDown } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { Magnetic } from "@/components/MotionPrimitives";
@@ -14,6 +14,7 @@ export function Navbar() {
   const { locale, toggleLocale, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const [authMenu, setAuthMenu] = useState(false);
 
   const navItems = [
     { href: "/", label: t("Accueil", "Home") },
@@ -68,6 +69,52 @@ export function Navbar() {
 
         {/* Controls */}
         <div className="flex items-center gap-2">
+          {/* Direct Login Dropdown (Member & Admin) */}
+          <div className="relative hidden sm:block">
+            <button
+              type="button"
+              onClick={() => setAuthMenu((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-lg border hairline px-3 py-1.5 text-xs font-medium text-neutral-700 transition hover:border-[#0E0E10] dark:text-neutral-200 dark:hover:border-white"
+            >
+              <User className="h-3.5 w-3.5 text-[#E11D48]" />
+              <span>{t("Connexion", "Sign In")}</span>
+              <ChevronDown className={`h-3 w-3 transition-transform ${authMenu ? "rotate-180" : ""}`} />
+            </button>
+            {authMenu && (
+              <div
+                className="absolute right-0 mt-2 w-64 rounded-2xl border hairline bg-white p-2 shadow-xl dark:bg-[#141417]"
+                onMouseLeave={() => setAuthMenu(false)}
+              >
+                <Link
+                  href="/espace-membre"
+                  onClick={() => setAuthMenu(false)}
+                  className="flex items-start gap-2.5 rounded-xl p-2.5 transition hover:bg-neutral-100 dark:hover:bg-white/10"
+                >
+                  <User className="mt-0.5 h-4 w-4 shrink-0 text-[#E11D48]" />
+                  <div>
+                    <p className="text-xs font-semibold">{t("Espace Membre / Bénévole", "Member / Volunteer Space")}</p>
+                    <p className="text-[10px] text-neutral-500">
+                      {t("Cotisations 500 F, badges & certificat", "500 XOF dues, badges & certificate")}
+                    </p>
+                  </div>
+                </Link>
+                <Link
+                  href="/admin"
+                  onClick={() => setAuthMenu(false)}
+                  className="mt-1 flex items-start gap-2.5 rounded-xl p-2.5 transition hover:bg-neutral-100 dark:hover:bg-white/10"
+                >
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0E0E10] dark:text-white" />
+                  <div>
+                    <p className="text-xs font-semibold">{t("Espace Bureau & Admin", "Board & Admin Back-office")}</p>
+                    <p className="text-[10px] text-neutral-500">
+                      {t("Président, Innovation, Trésorier, Admin", "President, Innovation, Treasurer, Admin")}
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={toggleLocale}
