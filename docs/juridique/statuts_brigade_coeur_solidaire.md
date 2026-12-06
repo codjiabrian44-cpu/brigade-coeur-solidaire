@@ -23,8 +23,8 @@ Article 7 - Perte de la qualite de membre : La qualite de membre se perd par dem
 Article 8 - Assemblee Generale (AG) : L'AG reunit tous les membres a jour de leurs obligations au moins une fois par an. Elle approuve les rapports moral et financier, definit les orientations et elit le Bureau Executif.
 
 Article 9 - Bureau Executif : L'association est dirigee par un Bureau Executif elu pour un mandat de deux (2) ans renouvelable, compose notamment :
-- d'un President & Initiateur (AFFO Shaffick) ;
-- d'une Vice-Presidente (AWUTEY Kafui) ;
+- d'un President & Initiateur (AFFO Abdul-Shafik) ;
+- d'une Vice-Presidente (AWUTEY Kafuy) ;
 - d'une Porte-Parole / Chargee de Communication (AWUTEY Chadia) ;
 - d'un Charge du Pole Innovation (Brian CODJIA) ;
 - d'un Tresorier General (et adjoint) ;
@@ -40,4 +40,4 @@ Article 11 - Transparence financiere & Tresor Public : Une comptabilite regulier
 Article 12 - Dissolution : En cas de dissolution prononcee par les deux tiers au moins des membres presents en AG Extraordinaire, l'actif net disponible est devolu a une structure humanitaire ou un orphelinat partenaire (notamment l'Orphelinat La Cite des Anges) poursuivant un but similaire.
 
 Fait a Abomey-Calavi, le [Date a completer] 2026.
-Le President : AFFO Shaffick                    La Vice-Presidente : AWUTEY Kafui
+Le President : AFFO Abdul-Shafik                    La Vice-Presidente : AWUTEY Kafuy

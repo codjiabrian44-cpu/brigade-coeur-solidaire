@@ -30,4 +30,4 @@ Article 7 - Reunions : Le Bureau Executif se reunit au moins une fois par mois (
 Article 8 - Discipline : Tout detournement de fonds, comportement portant atteinte a l'image de la Brigade ou violation repetee de la charte ethique entraine un avertissement ecrit, une suspension temporaire ou la radiation prononcee par le Bureau Executif apres audition du membre concerne.
 
 Adopte en Assemblee Generale Constitutive a Abomey-Calavi, le [Date a completer] 2026.
-Le President : AFFO Shaffick                    Le Tresorier : [Nom]
+Le President : AFFO Abdul-Shafik                    Le Tresorier : [Nom]

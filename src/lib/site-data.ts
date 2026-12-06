@@ -71,7 +71,7 @@ export const SPONSORSHIP_PROGRAMS = [
 
 export const TEAM_MEMBERS = [
   {
-    name: "AFFO Shaffick",
+    name: "AFFO Abdul-Shafik",
     roleFr: "Président & Initiateur",
     roleEn: "President & Founder",
     poleFr: "Direction",
@@ -83,7 +83,7 @@ export const TEAM_MEMBERS = [
       "Founder of Brigade Cœur Solidaire, carrying a vision of transparent, direct grassroots solidarity for children.",
   },
   {
-    name: "AWUTEY Kafui",
+    name: "AWUTEY Kafuy",
     roleFr: "Vice-Présidente",
     roleEn: "Vice-President",
     poleFr: "Coordination & Finances",

@@ -133,7 +133,7 @@ export async function generateDonationReceiptPdf(data: ReceiptData): Promise<Uin
 
   // Signature block
   page.drawText("Pour le Bureau Dirigeant,", { x: 340, y: 290, size: 10, font: fontRegular, color: muted });
-  page.drawText("AFFO Shaffick", { x: 340, y: 270, size: 12, font: fontBold, color: forest });
+  page.drawText("AFFO Abdul-Shafik", { x: 340, y: 270, size: 12, font: fontBold, color: forest });
   page.drawText("President & Initiateur — Brigade Coeur Solidaire", {
     x: 340,
     y: 254,

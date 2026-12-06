@@ -133,7 +133,7 @@ export async function generateVolunteerCertificatePdf(data: {
     font: fontReg,
     color: muted,
   });
-  page.drawText("AFFO Shaffick", { x: 560, y: 108, size: 13, font: fontBold, color: ink });
+  page.drawText("AFFO Abdul-Shafik", { x: 560, y: 108, size: 13, font: fontBold, color: ink });
   page.drawText("President & Initiateur — Brigade Coeur Solidaire", {
     x: 560,
     y: 90,

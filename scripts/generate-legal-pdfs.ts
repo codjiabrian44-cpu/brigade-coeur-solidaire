@@ -161,8 +161,8 @@ Article 7 - Perte de la qualite de membre : La qualite de membre se perd par dem
       body: `Article 8 - Assemblee Generale (AG) : L'AG reunit tous les membres a jour de leurs obligations au moins une fois par an. Elle approuve les rapports moral et financier, definit les orientations et elit le Bureau Executif.
 
 Article 9 - Bureau Executif : L'association est dirigee par un Bureau Executif elu pour un mandat de deux (2) ans renouvelable, compose notamment :
-- d'un President & Initiateur (AFFO Shaffick) ;
-- d'une Vice-Presidente (AWUTEY Kafui) ;
+- d'un President & Initiateur (AFFO Abdul-Shafik) ;
+- d'une Vice-Presidente (AWUTEY Kafuy) ;
 - d'une Porte-Parole / Chargee de Communication (AWUTEY Chadia) ;
 - d'un Charge du Pole Innovation (Brian CODJIA) ;
 - d'un Tresorier General (et adjoint) ;
@@ -178,7 +178,7 @@ Article 11 - Transparence financiere & Tresor Public : Une comptabilite regulier
 Article 12 - Dissolution : En cas de dissolution prononcee par les deux tiers au moins des membres presents en AG Extraordinaire, l'actif net disponible est devolu a une structure humanitaire ou un orphelinat partenaire (notamment l'Orphelinat La Cite des Anges) poursuivant un but similaire.
 
 Fait a Abomey-Calavi, le [Date a completer] 2026.
-Le President : AFFO Shaffick                    La Vice-Presidente : AWUTEY Kafui`,
+Le President : AFFO Abdul-Shafik                    La Vice-Presidente : AWUTEY Kafuy`,
     },
   ];
 
@@ -189,8 +189,8 @@ Le President : AFFO Shaffick                    La Vice-Presidente : AWUTEY Kafu
       body: `L'an deux mille vingt-six, le [Jour et Mois a completer], a [Heure] heures, les membres fondateurs de l'association denommmee "BRIGADE COEUR SOLIDAIRE" (BCS) se sont reunis en Assemblee Generale Constitutive a Abomey-Calavi (Republique du Benin).
 
 Sont presents les membres fondateurs suivants :
-1. AFFO Shaffick (Initiateur)
-2. AWUTEY Kafui
+1. AFFO Abdul-Shafik (Initiateur)
+2. AWUTEY Kafuy
 3. AWUTEY Chadia
 4. Brian CODJIA
 5. [Autres membres presents a completer sur la feuille de presence annexee]`,
@@ -210,19 +210,19 @@ Sont presents les membres fondateurs suivants :
 Resolution 2 : Apres lecture article par article, les Statuts et le Reglement Interieur sont adoptes a l'unanimite, consacrant l'engagement de cotisation hebdomadaire de 500 FCFA pour chaque membre actif benevole.
 
 Resolution 3 : Le Bureau Executif est compose et elu comme suit :
-- President & Initiateur : AFFO Shaffick
-- Vice-Presidente : AWUTEY Kafui
+- President & Initiateur : AFFO Abdul-Shafik
+- Vice-Presidente : AWUTEY Kafuy
 - Porte-Parole & Communication : AWUTEY Chadia
 - Charge du Pole Innovation : Brian CODJIA
-- Tresorier General : [Nom complet a confirmer / AWUTEY Kafui par interim]
+- Tresorier General : [Nom complet a confirmer / AWUTEY Kafuy par interim]
 - Charge du Pole Administration (Secretaire General) : [Nom complet a confirmer]
 
-Resolution 4 : Le President (AFFO Shaffick) et le Tresorier sont expressement mandates pour effectuer toutes les demarches legales d'enregistrement aupres de la Prefecture / Ministere de l'Interieur, d'immatriculation fiscale (IFU) et d'ouverture de compte sous double signature aupres du Tresor Public ou d'un etablissement bancaire agree.
+Resolution 4 : Le President (AFFO Abdul-Shafik) et le Tresorier sont expressement mandates pour effectuer toutes les demarches legales d'enregistrement aupres de la Prefecture / Ministere de l'Interieur, d'immatriculation fiscale (IFU) et d'ouverture de compte sous double signature aupres du Tresor Public ou d'un etablissement bancaire agree.
 
 L'ordre du jour etant epuise, la seance est levee a [Heure] heures.
 
 Signatures :
-Le President : AFFO Shaffick      La Vice-Presidente : AWUTEY Kafui      Le Secretaire de seance : [Nom]`,
+Le President : AFFO Abdul-Shafik      La Vice-Presidente : AWUTEY Kafuy      Le Secretaire de seance : [Nom]`,
     },
   ];
 
@@ -258,7 +258,7 @@ Article 5 - Gestion des dons : Tous les dons financiers et en nature font l'obje
 Article 8 - Discipline : Tout detournement de fonds, comportement portant atteinte a l'image de la Brigade ou violation repetee de la charte ethique entraine un avertissement ecrit, une suspension temporaire ou la radiation prononcee par le Bureau Executif apres audition du membre concerne.
 
 Adopte en Assemblee Generale Constitutive a Abomey-Calavi, le [Date a completer] 2026.
-Le President : AFFO Shaffick                    Le Tresorier : [Nom]`,
+Le President : AFFO Abdul-Shafik                    Le Tresorier : [Nom]`,
     },
   ];
 

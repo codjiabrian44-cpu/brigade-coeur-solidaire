@@ -13,7 +13,7 @@ export default function LegalNoticePage() {
         <p>
           Le présent site est édité par l&apos;association humanitaire{" "}
           <strong>Brigade Cœur Solidaire</strong>, représentée par son Président et Initiateur{" "}
-          <strong>AFFO Shaffick</strong>, avec le support technique du Pôle Innovation (Brian CODJIA).
+          <strong>AFFO Abdul-Shafik</strong>, avec le support technique du Pôle Innovation (Brian CODJIA).
         </p>
         <p>Siège de coordination : Abomey-Calavi / Womey & Cotonou, République du Bénin.</p>
         <p>Email officiel : contact@brigadecoeursolidaire.org</p>

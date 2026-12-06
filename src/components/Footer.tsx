@@ -87,7 +87,6 @@ export function Footer() {
                 <li><Link href="/espace-membre" className="hover:text-[#E11D48]">{t("Espace Membre", "Member Space")}</Link></li>
                 <li><Link href="/evenements" className="hover:text-[#E11D48]">{t("Événements", "Events")}</Link></li>
                 <li><Link href="/faq" className="hover:text-[#E11D48]">FAQ</Link></li>
-                <li><Link href="/admin" className="inline-flex items-center gap-1 font-medium text-[#0E0E10] dark:text-white">Back-office <ArrowUpRight className="h-3 w-3" /></Link></li>
               </ul>
             </div>
           </div>

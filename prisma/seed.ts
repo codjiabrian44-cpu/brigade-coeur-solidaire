@@ -21,7 +21,7 @@ async function main() {
   const users = [
     {
       email: "president@brigadecoeursolidaire.org",
-      name: "AFFO Shaffick",
+      name: "AFFO Abdul-Shafik",
       role: "PRESIDENT",
       passwordHash: adminPassword,
     },
@@ -39,7 +39,7 @@ async function main() {
     },
     {
       email: "vice-presidente@brigadecoeursolidaire.org",
-      name: "AWUTEY Kafui",
+      name: "AWUTEY Kafuy",
       role: "TREASURER",
       passwordHash: adminPassword,
     },

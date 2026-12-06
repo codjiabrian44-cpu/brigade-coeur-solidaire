@@ -95,8 +95,8 @@ export default function AdminPage() {
   const [tab, setTab] = useState<
     "overview" | "contributions" | "donations" | "volunteers" | "cms" | "moderation" | "security"
   >("overview");
-  const [email, setEmail] = useState("president@brigadecoeursolidaire.org");
-  const [password, setPassword] = useState("Solidarite2026!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
 
   // CMS forms
@@ -322,17 +322,19 @@ export default function AdminPage() {
             </button>
           </form>
 
-          <div className="mt-6 rounded-2xl border hairline bg-[#FAF9F6] p-4 text-[11px] text-neutral-600 dark:bg-[#0C0C0E] dark:text-neutral-300">
-            <p className="font-mono text-[10px] font-bold uppercase text-[#E11D48]">
-              Comptes par rôle (mdp : Solidarite2026!) :
-            </p>
-            <ul className="mt-2 space-y-1">
-              <li>• president@brigadecoeursolidaire.org — <strong>Président</strong></li>
-              <li>• innovation@brigadecoeursolidaire.org — <strong>Pôle Innovation</strong></li>
-              <li>• tresorier@brigadecoeursolidaire.org — <strong>Trésorier (500 F/sem.)</strong></li>
-              <li>• administration@brigadecoeursolidaire.org — <strong>Pôle Administration</strong></li>
-            </ul>
-          </div>
+          {process.env.NODE_ENV !== "production" && (
+            <div className="mt-6 rounded-2xl border hairline bg-[#FAF9F6] p-4 text-[11px] text-neutral-600 dark:bg-[#0C0C0E] dark:text-neutral-300">
+              <p className="font-mono text-[10px] font-bold uppercase text-[#E11D48]">
+                Comptes locaux de test (masqués en production · mdp : Solidarite2026!) :
+              </p>
+              <ul className="mt-2 space-y-1">
+                <li>• president@brigadecoeursolidaire.org — <strong>Président (AFFO Abdul-Shafik)</strong></li>
+                <li>• innovation@brigadecoeursolidaire.org — <strong>Pôle Innovation (Brian CODJIA)</strong></li>
+                <li>• tresorier@brigadecoeursolidaire.org — <strong>Trésorier (500 F/sem.)</strong></li>
+                <li>• administration@brigadecoeursolidaire.org — <strong>Pôle Administration</strong></li>
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     );
