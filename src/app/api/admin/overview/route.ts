@@ -1,0 +1,81 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { getCurrentSession } from "@/lib/auth";
+import { hasPermission } from "@/lib/rbac";
+
+export async function GET() {
+  const session = await getCurrentSession();
+  if (!session || !hasPermission(session.role, "dashboard:read")) {
+    return NextResponse.json({ error: "Non autorisé." }, { status: 401 });
+  }
+
+  const [
+    donations,
+    volunteers,
+    actions,
+    articles,
+    events,
+    comments,
+    messages,
+    subscribersCount,
+    auditLogs,
+    users,
+  ] = await Promise.all([
+    hasPermission(session.role, "donations:read")
+      ? prisma.donation.findMany({ orderBy: { createdAt: "desc" } })
+      : Promise.resolve([]),
+    hasPermission(session.role, "volunteers:read")
+      ? prisma.volunteer.findMany({ orderBy: { createdAt: "desc" } })
+      : Promise.resolve([]),
+    prisma.action.findMany({ orderBy: { date: "desc" } }),
+    prisma.article.findMany({ orderBy: { publishedAt: "desc" } }),
+    prisma.event.findMany({
+      orderBy: { date: "desc" },
+      include: { _count: { select: { registrations: true } } },
+    }),
+    hasPermission(session.role, "comments:moderate")
+      ? prisma.comment.findMany({
+          orderBy: { createdAt: "desc" },
+          include: { article: { select: { titleFr: true } } },
+        })
+      : Promise.resolve([]),
+    prisma.contactMessage.findMany({ orderBy: { createdAt: "desc" }, take: 30 }),
+    prisma.newsletterSubscriber.count(),
+    hasPermission(session.role, "audit:read")
+      ? prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 40 })
+      : Promise.resolve([]),
+    hasPermission(session.role, "users:manage")
+      ? prisma.user.findMany({
+          orderBy: { createdAt: "asc" },
+          select: { id: true, name: true, email: true, role: true, active: true, createdAt: true },
+        })
+      : Promise.resolve([]),
+  ]);
+
+  const totalCashDonated = donations
+    .filter((d) => d.type === "CASH" && d.status === "COMPLETED")
+    .reduce((sum, d) => sum + d.amount, 0);
+
+  return NextResponse.json({
+    session,
+    stats: {
+      totalCashDonated,
+      donationsCount: donations.length,
+      volunteersCount: volunteers.length,
+      actionsCount: actions.length,
+      articlesCount: articles.length,
+      eventsCount: events.length,
+      subscribersCount,
+      unreadMessages: messages.filter((m) => !m.read).length,
+    },
+    donations,
+    volunteers,
+    actions,
+    articles,
+    events,
+    comments,
+    messages,
+    auditLogs,
+    users,
+  });
+}
