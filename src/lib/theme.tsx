@@ -18,10 +18,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
     const saved = window.localStorage.getItem("bcs_theme") as Theme | null;
-    const initial: Theme = saved === "dark" ? "dark" : "light";
-    setTheme(initial);
-    document.documentElement.classList.toggle("dark", initial === "dark");
+    const apply = (next: Theme) => {
+      setTheme(next);
+      document.documentElement.classList.toggle("dark", next === "dark");
+    };
+
+    apply(saved ?? (media.matches ? "dark" : "light"));
+
+    const onSystemChange = (e: MediaQueryListEvent) => {
+      if (!window.localStorage.getItem("bcs_theme")) {
+        apply(e.matches ? "dark" : "light");
+      }
+    };
+    media.addEventListener("change", onSystemChange);
+    return () => media.removeEventListener("change", onSystemChange);
   }, []);
 
   const toggleTheme = () => {
