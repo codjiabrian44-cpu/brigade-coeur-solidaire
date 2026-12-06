@@ -1,3 +1,43 @@
+export const SOCIAL_LINKS = {
+  tiktok: "https://www.tiktok.com/@brigadecoeursolidaire?_r=1&_t=ZS-9BzweBA5FqL",
+  tiktokHandle: "@brigadecoeursolidaire",
+  facebook: "https://www.facebook.com/share/1AXSamknXQ/?mibextid=wwXIfr",
+  facebookName: "Brigade Cœur Solidaire",
+};
+
+export const SPONSORSHIP_PROGRAMS = [
+  {
+    id: "EDUCATION",
+    titleFr: "Parrainage Éducation & Fournitures",
+    titleEn: "Education & School Supplies Sponsorship",
+    suggestedMonthly: 5000,
+    descFr:
+      "Contribue chaque mois aux cahiers, manuels, uniformes et frais scolaires des enfants accompagnés par la Brigade (dont l'Orphelinat La Cité des Anges).",
+    descEn:
+      "Monthly support for notebooks, books, uniforms, and school needs for children supported by the Brigade (including La Cité des Anges Orphanage).",
+  },
+  {
+    id: "NUTRITION",
+    titleFr: "Parrainage Vivres & Nutrition",
+    titleEn: "Food & Nutrition Sponsorship",
+    suggestedMonthly: 10000,
+    descFr:
+      "Aide à garantir des repas équilibrés et un approvisionnement régulier en denrées de première nécessité pour les structures bénéficiaires.",
+    descEn:
+      "Helps ensure nutritious meals and steady essential food supplies for beneficiary structures.",
+  },
+  {
+    id: "HYGIENE",
+    titleFr: "Parrainage Santé & Hygiène",
+    titleEn: "Health & Hygiene Sponsorship",
+    suggestedMonthly: 5000,
+    descFr:
+      "Finance les kits d'hygiène quotidienne, savons, produits de soin et actions de sensibilisation sanitaire auprès des enfants.",
+    descEn:
+      "Funds daily hygiene kits, soaps, care essentials, and health awareness workshops for children.",
+  },
+];
+
 export const TEAM_MEMBERS = [
   {
     name: "AFFO Shaffick",

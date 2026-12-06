@@ -57,12 +57,14 @@ interface OverviewData {
   messages: { id: string; name: string; email: string; subject: string; message: string; createdAt: string }[];
   auditLogs: { id: string; userEmail: string; action: string; entity: string; details: string | null; createdAt: string }[];
   users: { id: string; name: string; email: string; role: string; active: boolean }[];
+  sponsorships: { id: string; reference: string; sponsorName: string; sponsorEmail: string; program: string; monthlyAmount: number; status: string }[];
+  members: { id: string; fullName: string; email: string; memberType: string; pole: string | null }[];
 }
 
 export default function AdminPage() {
   const [data, setData] = useState<OverviewData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<"overview" | "donations" | "volunteers" | "cms" | "moderation" | "security">("overview");
+  const [tab, setTab] = useState<"overview" | "donations" | "volunteers" | "community" | "cms" | "moderation" | "security">("overview");
   const [email, setEmail] = useState("president@brigadecoeursolidaire.org");
   const [password, setPassword] = useState("Solidarite2026!");
   const [loginError, setLoginError] = useState("");
@@ -273,6 +275,7 @@ export default function AdminPage() {
           { key: "overview", label: "Vue d'ensemble" },
           { key: "donations", label: `Dons (${data.stats.donationsCount})` },
           { key: "volunteers", label: `Bénévoles (${data.stats.volunteersCount})` },
+          { key: "community", label: `Parrainages & Membres (${(data.sponsorships?.length || 0) + (data.members?.length || 0)})` },
           { key: "cms", label: "CMS (Actions, Articles, Événements)" },
           { key: "moderation", label: `Modération & Messages (${data.comments.length + data.messages.length})` },
           { key: "security", label: "Rôles RBAC & Journal d'activité" },
@@ -419,6 +422,53 @@ export default function AdminPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {/* TAB: COMMUNITY (PARRAINAGES & MEMBRES) */}
+      {tab === "community" && (
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-3xl border border-stone-200 bg-white p-6 dark:border-emerald-900/60 dark:bg-[#13201C]">
+            <h2 className="font-display text-lg font-bold text-[#0E0E10] dark:text-emerald-100">
+              Engagements de parrainage ({data.sponsorships?.length || 0})
+            </h2>
+            <div className="mt-4 space-y-2 text-xs">
+              {(data.sponsorships || []).length === 0 ? (
+                <p className="text-stone-500">Aucun parrainage enregistré pour le moment.</p>
+              ) : (
+                data.sponsorships.map((s) => (
+                  <div key={s.id} className="flex items-center justify-between rounded-xl bg-[#FAF7F2] px-4 py-3 dark:bg-emerald-950/40">
+                    <div>
+                      <p className="font-mono font-bold text-[#E11D48]">{s.reference} · {s.program}</p>
+                      <p className="font-semibold">{s.sponsorName} ({s.sponsorEmail})</p>
+                    </div>
+                    <span className="font-mono font-bold">{s.monthlyAmount.toLocaleString("fr-FR")} F/m</span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-stone-200 bg-white p-6 dark:border-emerald-900/60 dark:bg-[#13201C]">
+            <h2 className="font-display text-lg font-bold text-[#0E0E10] dark:text-emerald-100">
+              Comptes membres inscrits ({data.members?.length || 0})
+            </h2>
+            <div className="mt-4 space-y-2 text-xs">
+              {(data.members || []).length === 0 ? (
+                <p className="text-stone-500">Aucun membre inscrit pour le moment.</p>
+              ) : (
+                data.members.map((m) => (
+                  <div key={m.id} className="flex items-center justify-between rounded-xl bg-[#FAF7F2] px-4 py-3 dark:bg-emerald-950/40">
+                    <div>
+                      <p className="font-semibold">{m.fullName}</p>
+                      <p className="text-stone-500">{m.email}</p>
+                    </div>
+                    <span className="font-mono text-[10px] uppercase">{m.memberType} {m.pole ? `· ${m.pole}` : ""}</span>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         </div>
       )}

@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Download, FileText, Heart } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { TEAM_MEMBERS, OFFICIAL_DOCUMENTS, OFFICIAL_ENDORSEMENT } from "@/lib/site-data";
+import { TEAM_MEMBERS, OFFICIAL_DOCUMENTS, OFFICIAL_ENDORSEMENT, SOCIAL_LINKS } from "@/lib/site-data";
 import { Reveal, SectionIndex, Magnetic } from "@/components/MotionPrimitives";
 
 interface HomeClientProps {
@@ -327,11 +327,21 @@ export function HomeClient({ stats, featuredAction, articles, donorWall }: HomeC
                 « {t(OFFICIAL_ENDORSEMENT.quoteFr, OFFICIAL_ENDORSEMENT.quoteEn)} »
               </blockquote>
             </div>
-            <div className="mt-8 border-t border-[#E11D48]/20 pt-4">
-              <p className="font-display text-sm font-semibold">{OFFICIAL_ENDORSEMENT.author}</p>
-              <p className="mt-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
-                {t(OFFICIAL_ENDORSEMENT.roleFr, OFFICIAL_ENDORSEMENT.roleEn)}
-              </p>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E11D48]/20 pt-4">
+              <div>
+                <p className="font-display text-sm font-semibold">{OFFICIAL_ENDORSEMENT.author}</p>
+                <p className="mt-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+                  {t(OFFICIAL_ENDORSEMENT.roleFr, OFFICIAL_ENDORSEMENT.roleEn)}
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noreferrer" className="rounded-full border border-[#E11D48]/30 px-3 py-1 font-mono text-[10px] font-semibold text-[#E11D48] hover:bg-[#E11D48] hover:text-white">
+                  TikTok ↗
+                </a>
+                <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noreferrer" className="rounded-full border border-[#E11D48]/30 px-3 py-1 font-mono text-[10px] font-semibold text-[#E11D48] hover:bg-[#E11D48] hover:text-white">
+                  Facebook ↗
+                </a>
+              </div>
             </div>
           </Reveal>
 

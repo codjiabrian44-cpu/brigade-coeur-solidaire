@@ -20,6 +20,8 @@ export async function GET() {
     subscribersCount,
     auditLogs,
     users,
+    sponsorships,
+    members,
   ] = await Promise.all([
     hasPermission(session.role, "donations:read")
       ? prisma.donation.findMany({ orderBy: { createdAt: "desc" } })
@@ -50,6 +52,15 @@ export async function GET() {
           select: { id: true, name: true, email: true, role: true, active: true, createdAt: true },
         })
       : Promise.resolve([]),
+    hasPermission(session.role, "donations:read")
+      ? prisma.sponsorship.findMany({ orderBy: { createdAt: "desc" } })
+      : Promise.resolve([]),
+    hasPermission(session.role, "volunteers:read")
+      ? prisma.member.findMany({
+          orderBy: { createdAt: "desc" },
+          select: { id: true, fullName: true, email: true, memberType: true, pole: true, createdAt: true },
+        })
+      : Promise.resolve([]),
   ]);
 
   const totalCashDonated = donations
@@ -77,5 +88,7 @@ export async function GET() {
     messages,
     auditLogs,
     users,
+    sponsorships,
+    members,
   });
 }

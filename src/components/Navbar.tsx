@@ -18,9 +18,9 @@ export function Navbar() {
     { href: "/", label: t("Accueil", "Home") },
     { href: "/qui-sommes-nous", label: t("À propos", "About") },
     { href: "/actions", label: t("Actions", "Actions") },
+    { href: "/parrainage", label: t("Parrainage", "Sponsor") },
     { href: "/benevolat", label: t("Bénévolat", "Volunteer") },
     { href: "/actualites", label: t("Actualités", "News") },
-    { href: "/evenements", label: t("Événements", "Events") },
     { href: "/transparence", label: t("Transparence", "Transparency") },
     { href: "/contact", label: t("Contact", "Contact") },
   ];
@@ -125,6 +125,12 @@ export function Navbar() {
             ))}
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2 border-t hairline pt-4 font-mono text-[11px]">
+            <Link href="/espace-membre" onClick={() => setOpen(false)} className="rounded-lg border hairline px-3 py-2 text-center">
+              {t("Espace Membre", "Member Space")}
+            </Link>
+            <Link href="/evenements" onClick={() => setOpen(false)} className="rounded-lg border hairline px-3 py-2 text-center">
+              {t("Événements", "Events")}
+            </Link>
             <Link href="/partenaires" onClick={() => setOpen(false)} className="rounded-lg border hairline px-3 py-2 text-center">
               {t("Partenaires", "Partners")}
             </Link>

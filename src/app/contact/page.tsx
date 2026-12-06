@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
-import { MapPin, Send, CheckCircle2 } from "lucide-react";
+import { MapPin, Send, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { SOCIAL_LINKS } from "@/lib/site-data";
 import { SectionIndex } from "@/components/MotionPrimitives";
 
 const InteractiveMap = dynamic(
@@ -169,10 +170,28 @@ export default function ContactPage() {
             </p>
             <p className="text-xs text-neutral-400">
               {t(
-                "Numéro officiel, email dédié et liens réseaux sociaux seront ajoutés prochainement.",
-                "Official phone number, email, and social links will be published soon."
+                "Les numéros officiels pour les dépôts Mobile Money seront ajoutés prochainement.",
+                "Official Mobile Money deposit numbers will be added soon."
               )}
             </p>
+            <div className="flex flex-wrap gap-2 pt-2">
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-white hover:bg-[#E11D48]"
+              >
+                TikTok <ArrowUpRight className="h-3 w-3" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-white hover:bg-[#E11D48]"
+              >
+                Facebook <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
           </div>
 
           <div className="overflow-hidden rounded-3xl border hairline">

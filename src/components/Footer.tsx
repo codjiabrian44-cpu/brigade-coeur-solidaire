@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { SOCIAL_LINKS } from "@/lib/site-data";
 
 export function Footer() {
   const { locale, t } = useI18n();
@@ -43,12 +44,24 @@ export function Footer() {
                 "Nascent humanitarian association based in Benin. Inaugural donation delivered Nov 22, 2026 at La Cité des Anges Orphanage (Adovié) for around 25 children."
               )}
             </p>
-            <p className="font-mono text-[11px] text-neutral-400">
-              {t(
-                "Coordonnées officielles et réseaux sociaux : en cours de publication.",
-                "Official contacts & social links: being published soon."
-              )}
-            </p>
+            <div className="flex flex-wrap gap-3 pt-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border hairline px-3.5 py-1.5 transition hover:border-[#E11D48] hover:text-[#E11D48]"
+              >
+                TikTok <ArrowUpRight className="h-3 w-3" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border hairline px-3.5 py-1.5 transition hover:border-[#E11D48] hover:text-[#E11D48]"
+              >
+                Facebook <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 lg:col-span-4">
@@ -70,7 +83,9 @@ export function Footer() {
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-neutral-600 dark:text-neutral-300">
                 <li><Link href="/faire-un-don" className="hover:text-[#E11D48]">{t("Faire un don", "Donate")}</Link></li>
+                <li><Link href="/parrainage" className="hover:text-[#E11D48]">{t("Parrainage", "Sponsorship")}</Link></li>
                 <li><Link href="/benevolat" className="hover:text-[#E11D48]">{t("Bénévolat", "Volunteer")}</Link></li>
+                <li><Link href="/espace-membre" className="hover:text-[#E11D48]">{t("Espace Membre", "Member Space")}</Link></li>
                 <li><Link href="/evenements" className="hover:text-[#E11D48]">{t("Événements", "Events")}</Link></li>
                 <li><Link href="/faq" className="hover:text-[#E11D48]">FAQ</Link></li>
                 <li><Link href="/admin" className="inline-flex items-center gap-1 font-medium text-[#0E0E10] dark:text-white">Back-office <ArrowUpRight className="h-3 w-3" /></Link></li>
