@@ -30,17 +30,17 @@ export function Reveal({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { y, opacity: 0, clipPath: "inset(0 0 12% 0)" },
+        { y, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          clipPath: "inset(0 0 0% 0)",
-          duration: 0.95,
+          duration: 0.85,
           delay,
           ease: "power4.out",
+          clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top 95%",
             once: true,
           },
         }
