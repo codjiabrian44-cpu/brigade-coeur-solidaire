@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { SOCIAL_LINKS } from "@/lib/site-data";
+import { BrandLogoMark } from "@/components/BrandLogo";
 
 export function Footer() {
   const { locale, t } = useI18n();
@@ -31,9 +32,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E11D48] font-display text-xs font-bold text-white">
-                BC
-              </span>
+              <BrandLogoMark className="h-8 w-8 shrink-0" />
               <span className="font-display text-base font-semibold tracking-tight">
                 Brigade Cœur Solidaire
               </span>

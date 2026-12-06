@@ -7,6 +7,7 @@ import { Menu, X, Sun, Moon, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { Magnetic } from "@/components/MotionPrimitives";
+import { BrandLogoMark } from "@/components/BrandLogo";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -30,9 +31,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-3 focus:outline-none">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E11D48] font-display text-xs font-bold tracking-tight text-white">
-            BC
-          </span>
+          <BrandLogoMark className="h-9 w-9 shrink-0" />
           <div className="leading-none">
             <span className="block font-display text-sm font-semibold tracking-tight text-[#0E0E10] dark:text-white">
               Brigade Cœur Solidaire

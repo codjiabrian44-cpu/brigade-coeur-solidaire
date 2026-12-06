@@ -1,3 +1,34 @@
+export const REAL_PHOTOS = [
+  "/media/IMG-20261122-WA0194.jpg",
+  "/media/IMG-20261122-WA0154.jpg",
+  "/media/IMG-20261122-WA0163.jpg",
+  "/media/IMG-20261122-WA0158.jpg",
+  "/media/IMG-20261122-WA0161.jpg",
+  "/media/IMG-20261122-WA0167.jpg",
+  "/media/IMG-20261122-WA0188.jpg",
+  "/media/IMG-20261122-WA0192.jpg",
+  "/media/IMG-20261122-WA0149.jpg",
+  "/media/IMG-20261122-WA0152.jpg",
+  "/media/IMG-20261122-WA0168.jpg",
+  "/media/IMG-20261122-WA0177.jpg",
+  "/media/IMG-20261122-WA0178.jpg",
+  "/media/IMG-20261122-WA0181.jpg",
+  "/media/IMG-20261122-WA0183.jpg",
+  "/media/IMG-20261122-WA0186.jpg",
+  "/media/IMG-20261122-WA0189.jpg",
+  "/media/IMG-20261122-WA0190.jpg",
+  "/media/IMG-20261206-WA0074.jpg",
+];
+
+export const REAL_VIDEOS = [
+  { src: "/media/VID-20261206-WA0075.mp4", labelFr: "Séquence terrain #1 — Don du 22 novembre", labelEn: "Field Clip #1 — Nov 22 Donation" },
+  { src: "/media/VID-20261206-WA0076.mp4", labelFr: "Séquence terrain #2 — Don du 22 novembre", labelEn: "Field Clip #2 — Nov 22 Donation" },
+  { src: "/media/VID-20261206-WA0077.mp4", labelFr: "Séquence terrain #3 — Don du 22 novembre", labelEn: "Field Clip #3 — Nov 22 Donation" },
+  { src: "/media/VID-20261206-WA0078.mp4", labelFr: "Séquence terrain #4 — Don du 22 novembre", labelEn: "Field Clip #4 — Nov 22 Donation" },
+  { src: "/media/VID-20261206-WA0079.mp4", labelFr: "Séquence terrain #5 — Don du 22 novembre", labelEn: "Field Clip #5 — Nov 22 Donation" },
+  { src: "/media/VID-20261206-WA0080.mp4", labelFr: "Reportage complet — Orphelinat La Cité des Anges", labelEn: "Full Recap — La Cité des Anges Orphanage" },
+];
+
 export const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@brigadecoeursolidaire?_r=1&_t=ZS-9BzweBA5FqL",
   tiktokHandle: "@brigadecoeursolidaire",

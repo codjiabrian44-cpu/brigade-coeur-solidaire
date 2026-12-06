@@ -88,7 +88,14 @@ Collected goods — food staples, clothing, school supplies, and hygiene product
         "Orphelinat La Cité des Anges (Mme SOMADON Hortense)",
         "Brigade des Jeunes de Womey",
       ]),
-      galleryJson: JSON.stringify([]),
+      galleryJson: JSON.stringify([
+        "/media/IMG-20261122-WA0194.jpg",
+        "/media/IMG-20261122-WA0154.jpg",
+        "/media/IMG-20261122-WA0163.jpg",
+        "/media/IMG-20261122-WA0158.jpg",
+        "/media/IMG-20261122-WA0161.jpg",
+        "/media/IMG-20261122-WA0167.jpg",
+      ]),
       documentsJson: JSON.stringify([
         {
           titleFr: "Attestation d'autorisation de collecte de dons (23 oct. 2026)",
@@ -101,7 +108,7 @@ Collected goods — food staples, clothing, school supplies, and hygiene product
           url: "/documents/autorisation_remise_officielle_dons_15_novembre_2026.pdf",
         },
       ]),
-      coverImage: "",
+      coverImage: "/media/IMG-20261122-WA0194.jpg",
       featured: true,
       published: true,
     },

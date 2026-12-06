@@ -17,6 +17,7 @@ export default async function ActionDetailPage({
   if (!action) notFound();
 
   const partners: string[] = JSON.parse(action.partnersJson || "[]");
+  const gallery: string[] = JSON.parse(action.galleryJson || "[]");
   const documents: { titleFr: string; url: string }[] = JSON.parse(action.documentsJson || "[]");
 
   return (
@@ -125,6 +126,30 @@ export default async function ActionDetailPage({
           )}
         </div>
       </div>
+
+      {gallery.length > 0 && (
+        <div className="mt-10">
+          <div className="flex items-center justify-between">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-400">
+              04 · APERÇU PHOTO DE LA MISSION
+            </p>
+            <Link href="/galerie" className="font-mono text-[11px] font-semibold text-[#E11D48] hover:underline">
+              Voir toute la galerie (photos & vidéos) ↗
+            </Link>
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {gallery.map((img, i) => (
+              <img
+                key={i}
+                src={img}
+                loading="lazy"
+                alt={`${action.titleFr} — photo ${i + 1}`}
+                className="h-44 w-full rounded-2xl border hairline object-cover"
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#0E0E10] p-8 text-white sm:flex-row sm:items-center">
         <div>

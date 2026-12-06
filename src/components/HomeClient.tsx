@@ -218,16 +218,32 @@ export function HomeClient({ stats, featuredAction, articles, donorWall }: HomeC
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
-                  href="/actions"
+                  href="/galerie"
                   className="inline-flex items-center gap-1.5 rounded-full border hairline px-5 py-3 text-xs font-semibold hover:border-[#0E0E10] dark:hover:border-white"
                 >
-                  {t("Voir la carte d'intervention", "View intervention map")}
+                  {t("19 photos & 6 vidéos", "19 photos & 6 videos")}
                 </Link>
               </div>
             </Reveal>
 
-            {/* Right: Vertical Chronology + Official PDFs */}
+            {/* Right: Real Photo Highlights + Vertical Chronology + Official PDFs */}
             <Reveal delay={0.1} className="space-y-8 lg:col-span-6">
+              <div className="grid grid-cols-2 gap-3">
+                <Link href="/galerie" className="group overflow-hidden rounded-2xl border hairline">
+                  <img
+                    src="/media/IMG-20261122-WA0194.jpg"
+                    alt={t("Équipe Brigade Cœur Solidaire lors du premier don du 22 novembre à Adovié", "Brigade Cœur Solidaire team during the Nov 22 donation in Adovié")}
+                    className="h-44 w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </Link>
+                <Link href="/galerie" className="group overflow-hidden rounded-2xl border hairline">
+                  <img
+                    src="/media/IMG-20261122-WA0154.jpg"
+                    alt={t("Moment de partage à l'Orphelinat La Cité des Anges", "Shared moment at Orphelinat La Cité des Anges")}
+                    className="h-44 w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </Link>
+              </div>
               <div className="border-l-2 border-[#E11D48]/30 pl-6 space-y-6">
                 {timeline.map((step) => (
                   <div key={step.date} className="relative">
