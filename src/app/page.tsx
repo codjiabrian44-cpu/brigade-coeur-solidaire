@@ -5,7 +5,12 @@ import { HomeClient } from "@/components/HomeClient";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [actions, articles, donations, volunteersCount] = await Promise.all([
+  const [settings, actions, articles, donations, volunteersCount] = await Promise.all([
+    prisma.siteSettings.upsert({
+      where: { id: "main" },
+      update: {},
+      create: { id: "main", childrenSupported: 25, actionsCompleted: 1, activeVolunteers: 4, officialDocsCount: 5 },
+    }),
     prisma.action.findMany({ where: { published: true }, orderBy: { date: "desc" } }),
     prisma.article.findMany({
       where: { published: true },
@@ -20,9 +25,9 @@ export default async function HomePage() {
   ]);
 
   const featuredAction = actions.find((a) => a.featured) || actions[0] || null;
-  const totalActions = actions.length;
-  const totalBeneficiaries = actions.reduce((acc, a) => acc + a.beneficiariesCount, 0);
-  const totalVolunteers = 4 + volunteersCount; // 4 founding members + live DB volunteers
+  const totalActions = Math.max(settings.actionsCompleted, actions.length);
+  const totalBeneficiaries = settings.childrenSupported;
+  const totalVolunteers = Math.max(settings.activeVolunteers, 4 + volunteersCount);
 
   const donorWall = donations
     .filter((d) => d.showOnDonorWall)
@@ -42,7 +47,7 @@ export default async function HomePage() {
         actions: totalActions,
         beneficiaries: totalBeneficiaries,
         volunteers: totalVolunteers,
-        documentsCount: 2,
+        documentsCount: settings.officialDocsCount,
       }}
       featuredAction={
         featuredAction

@@ -16,6 +16,22 @@ async function main() {
   await prisma.event.deleteMany();
   await prisma.auditLog.deleteMany();
 
+  // 0. Site Settings singleton (editable from President / Innovation / Administration dashboards)
+  await prisma.siteSettings.upsert({
+    where: { id: "main" },
+    update: {},
+    create: {
+      id: "main",
+      childrenSupported: 25,
+      actionsCompleted: 1,
+      activeVolunteers: 4,
+      officialDocsCount: 5,
+      mtnNumber: "",
+      moovNumber: "",
+      celtiisNumber: "",
+    },
+  });
+
   // 1. Founding Leadership Admin Accounts (RBAC)
   const adminPassword = await bcrypt.hash("Solidarite2026!", 10);
   const users = [

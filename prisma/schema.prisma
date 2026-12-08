@@ -51,13 +51,14 @@ model Donation {
   id              String   @id @default(cuid())
   receiptNumber   String   @unique
   donorName       String
-  donorEmail      String
+  donorEmail      String?
   donorPhone      String?
+  donorLocation   String?  // Required for in-kind donations
   type            String   @default("CASH") // CASH, IN_KIND
   frequency       String   @default("ONE_TIME") // ONE_TIME, MONTHLY
   amount          Int      @default(0) // XOF
   currency        String   @default("XOF")
-  paymentMethod   String   @default("MTN_MOMO") // MTN_MOMO, MOOV_MONEY, CARD, IN_KIND
+  paymentMethod   String   @default("MTN_MOMO") // MTN_MOMO, MOOV_MONEY, CELTIIS, IN_KIND
   providerRef     String?
   status          String   @default("COMPLETED") // PENDING, COMPLETED, FAILED
   inKindCategory  String?
@@ -66,6 +67,18 @@ model Donation {
   showOnDonorWall Boolean  @default(false)
   message         String?
   createdAt       DateTime @default(now())
+}
+
+model SiteSettings {
+  id                String   @id @default("main")
+  childrenSupported Int      @default(25)
+  actionsCompleted  Int      @default(1)
+  activeVolunteers  Int      @default(4)
+  officialDocsCount Int      @default(5)
+  mtnNumber         String   @default("")
+  moovNumber        String   @default("")
+  celtiisNumber     String   @default("")
+  updatedAt         DateTime @updatedAt
 }
 
 model Volunteer {

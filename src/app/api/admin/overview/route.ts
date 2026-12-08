@@ -10,6 +10,7 @@ export async function GET() {
   }
 
   const [
+    settings,
     donations,
     volunteers,
     actions,
@@ -23,7 +24,12 @@ export async function GET() {
     sponsorships,
     members,
   ] = await Promise.all([
-    hasPermission(session.role, "donations:read")
+    prisma.siteSettings.upsert({
+      where: { id: "main" },
+      update: {},
+      create: { id: "main", childrenSupported: 25, actionsCompleted: 1, activeVolunteers: 4, officialDocsCount: 5 },
+    }),
+    hasPermission(session.role, "donations:read") || session.role === "ADMINISTRATION"
       ? prisma.donation.findMany({ orderBy: { createdAt: "desc" } })
       : Promise.resolve([]),
     hasPermission(session.role, "volunteers:read")
@@ -98,6 +104,7 @@ export async function GET() {
 
   return NextResponse.json({
     session,
+    settings,
     stats: {
       totalCashDonated,
       totalWeeklyContributions,

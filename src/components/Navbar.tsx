@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sun, Moon, ArrowUpRight, User } from "lucide-react";
+import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { Magnetic } from "@/components/MotionPrimitives";
@@ -68,14 +68,6 @@ export function Navbar() {
 
         {/* Controls */}
         <div className="flex items-center gap-2">
-          <Link
-            href="/espace-membre"
-            className="hidden items-center gap-1.5 rounded-lg border hairline px-3 py-1.5 text-xs font-medium text-neutral-700 transition hover:border-[#0E0E10] sm:inline-flex dark:text-neutral-200 dark:hover:border-white"
-          >
-            <User className="h-3.5 w-3.5 text-[#E11D48]" />
-            <span>{t("Espace Membre", "Member Space")}</span>
-          </Link>
-
           <button
             type="button"
             onClick={toggleLocale}
@@ -132,9 +124,6 @@ export function Navbar() {
             ))}
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2 border-t hairline pt-4 font-mono text-[11px]">
-            <Link href="/espace-membre" onClick={() => setOpen(false)} className="rounded-lg border hairline px-3 py-2 text-center">
-              {t("Espace Membre", "Member Space")}
-            </Link>
             <Link href="/evenements" onClick={() => setOpen(false)} className="rounded-lg border hairline px-3 py-2 text-center">
               {t("Événements", "Events")}
             </Link>

@@ -84,7 +84,6 @@ export function Footer() {
                 <li><Link href="/faire-un-don" className="hover:text-[#E11D48]">{t("Faire un don", "Donate")}</Link></li>
                 <li><Link href="/parrainage" className="hover:text-[#E11D48]">{t("Parrainage", "Sponsorship")}</Link></li>
                 <li><Link href="/benevolat" className="hover:text-[#E11D48]">{t("Bénévolat", "Volunteer")}</Link></li>
-                <li><Link href="/espace-membre" className="hover:text-[#E11D48]">{t("Espace Membre", "Member Space")}</Link></li>
                 <li><Link href="/evenements" className="hover:text-[#E11D48]">{t("Événements", "Events")}</Link></li>
                 <li><Link href="/faq" className="hover:text-[#E11D48]">FAQ</Link></li>
               </ul>

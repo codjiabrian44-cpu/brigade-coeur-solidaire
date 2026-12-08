@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
 
   if (wallOnly) {
     const donors = await prisma.donation.findMany({
-      where: { showOnDonorWall: true, status: "COMPLETED" },
+      where: { showOnDonorWall: true },
       orderBy: { createdAt: "desc" },
       take: 24,
       select: {
@@ -47,24 +47,36 @@ export async function POST(req: NextRequest) {
     }
 
     const donorName = String(body.donorName || "").trim();
-    const donorEmail = String(body.donorEmail || "").trim();
+    const donorEmail = body.donorEmail ? String(body.donorEmail).trim() : null;
     const donorPhone = body.donorPhone ? String(body.donorPhone).trim() : null;
+    const donorLocation = body.donorLocation ? String(body.donorLocation).trim() : null;
     const type = body.type === "IN_KIND" ? "IN_KIND" : "CASH";
     const frequency = body.frequency === "MONTHLY" ? "MONTHLY" : "ONE_TIME";
     const amount = type === "CASH" ? Math.max(0, Math.round(Number(body.amount || 0))) : 0;
     const paymentMethod: PaymentMethod =
       type === "IN_KIND"
         ? "IN_KIND"
-        : ["MTN_MOMO", "MOOV_MONEY", "CARD"].includes(body.paymentMethod)
+        : ["MTN_MOMO", "MOOV_MONEY", "CELTIIS"].includes(body.paymentMethod)
           ? body.paymentMethod
           : "MTN_MOMO";
 
-    if (!donorName || !donorEmail) {
-      return NextResponse.json({ error: "Nom et email requis." }, { status: 400 });
+    if (!donorName) {
+      return NextResponse.json({ error: "Votre nom complet est requis." }, { status: 400 });
     }
+
     if (type === "CASH" && amount < 500) {
       return NextResponse.json(
-        { error: "Le montant minimum pour un don financier est de 500 FCFA." },
+        { error: "Le montant minimum pour un don Mobile Money est de 500 FCFA." },
+        { status: 400 }
+      );
+    }
+
+    if (type === "IN_KIND" && (!donorPhone || !donorLocation)) {
+      return NextResponse.json(
+        {
+          error:
+            "Pour un don en nature, votre numéro de téléphone et votre localisation exacte sont obligatoires afin d'organiser la récupération.",
+        },
         { status: 400 }
       );
     }
@@ -74,8 +86,9 @@ export async function POST(req: NextRequest) {
       currency: "XOF",
       method: paymentMethod,
       donorName,
-      donorEmail,
+      donorEmail: donorEmail || undefined,
       donorPhone: donorPhone || undefined,
+      providerRef: body.providerRef ? String(body.providerRef) : undefined,
     });
 
     const count = await prisma.donation.count();
@@ -87,6 +100,7 @@ export async function POST(req: NextRequest) {
         donorName,
         donorEmail,
         donorPhone,
+        donorLocation,
         type,
         frequency,
         amount,
@@ -96,7 +110,7 @@ export async function POST(req: NextRequest) {
         status: payment.status,
         inKindCategory: body.inKindCategory ? String(body.inKindCategory) : null,
         inKindDetails: body.inKindDetails ? String(body.inKindDetails) : null,
-        dropOffPoint: body.dropOffPoint ? String(body.dropOffPoint) : null,
+        dropOffPoint: donorLocation,
         showOnDonorWall: Boolean(body.showOnDonorWall),
         message: body.message ? String(body.message).slice(0, 300) : null,
       },

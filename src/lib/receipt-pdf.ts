@@ -3,8 +3,9 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 export interface ReceiptData {
   receiptNumber: string;
   donorName: string;
-  donorEmail: string;
+  donorEmail?: string | null;
   donorPhone?: string | null;
+  donorLocation?: string | null;
   type: string;
   frequency: string;
   amount: number;
@@ -94,7 +95,7 @@ export async function generateDonationReceiptPdf(data: ReceiptData): Promise<Uin
 
   const rows: [string, string][] = [
     ["Donateur / Bienfaiteur :", sanitizeAscii(data.donorName)],
-    ["Email :", sanitizeAscii(data.donorEmail)],
+    ["Email :", sanitizeAscii(data.donorEmail || "Non renseigne")],
     ["Telephone :", sanitizeAscii(data.donorPhone || "Non renseigne")],
     [
       "Nature du don :",
