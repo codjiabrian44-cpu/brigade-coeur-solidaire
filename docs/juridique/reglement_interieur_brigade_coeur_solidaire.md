@@ -28,7 +28,7 @@ Article 9 - Confidentialite : Les membres ayant acces aux donnees personnelles d
 
 Article 10 - Principe et montant : Tout membre actif benevole de la Brigade Coeur Solidaire s'engage personnellement a verser chaque semaine une cotisation solidaire de cinq cents (500) francs CFA (soit environ 2 000 FCFA par mois).
 
-Article 11 - Moyens de reglement : Les cotisations sont versees sur les numeros officiels Mobile Money de l'association (MTN Mobile Money, Moov Money ou Celtiis Cash) ou remises en main propre au Tresorier contre enregistrement immediat dans le tableau de bord de tresorerie.
+Article 11 - Moyens de reglement : Les cotisations sont versees exclusivement sur les numeros officiels Mobile Money de l'association (MTN Mobile Money : 01 90 63 47 71 ou Celtiis Cash : 01 40 14 90 74) ou remises en main propre au Tresorier contre enregistrement immediat dans le tableau de bord de tresorerie.
 
 Article 12 - Suivi nominatif et transparence : Le Tresorier tient a jour le registre numerique des cotisations indiquant pour chaque membre : son nom, son pole, le nombre de semaines reglees et le montant cumule verse. Un recapitulatif global des cotisations encaissees est communique mensuellement au Bureau Executif.
 
@@ -36,7 +36,7 @@ Article 13 - Retards et solidarite interne : Tout membre rencontrant une difficu
 
 ## CHAPITRE V : GESTION DES DONS FINANCIERS ET DES DONS EN NATURE
 
-Article 14 - Dons financiers : Tous les dons financiers sont collectes exclusivement via les numeros officiels MTN Mobile Money, Moov Money et Celtiis Cash ou sur le compte bancaire / Tresor Public de l'association. Aucun membre n'est autorise a recevoir un don sur un compte personnel sans mandat ecrit prealable du President et du Tresorier.
+Article 14 - Dons financiers : Tous les dons financiers sont collectes exclusivement via les numeros officiels MTN Mobile Money (01 90 63 47 71) et Celtiis Cash (01 40 14 90 74) ou sur le futur compte bancaire / Tresor Public de l'association. Aucun membre n'est autorise a recevoir un don sur un compte personnel sans mandat ecrit prealable du President et du Tresorier.
 
 Article 15 - Delivrance de recus : Chaque don enregistre sur la plateforme genere un recu numerote officiel au format PDF (reference BCS-AAAA-XXXX). Les justificatifs d'achats (factures de vivres, fournitures scolaires, kits d'hygiene) sont obligatoirement conserves et archives par le Tresorier.
 
@@ -54,7 +54,7 @@ Article 20 - Pole Innovation & Digital : Dirige par le Charge du Pole Innovation
 
 Article 21 - Pole Communication & Medias : Dirige par la Porte-Parole (AWUTEY Chadia), il anime les comptes officiels TikTok, Facebook et futurs reseaux (LinkedIn), redige les articles d'actualites, modere les commentaires publics et assure les relations avec la presse locale.
 
-Article 22 - Pole Terrain & Logistique : Il identifie les besoins prioritaires des orphelinats partenaires, organise le tri et le conditionnement des dons en nature, planifie les deplacements et encadre le bon deroulement des ceremonies de remise officielle.
+Article 22 - Pole Terrain & Logistique : Il identifie les besoins prioritaires des structures et couches vulnerables accompagnees (orphelinats, familles en precarite, personnes agees, centres communautaires), organise le tri et le conditionnement des dons en nature, planifie les deplacements et encadre le bon deroulement des remises officielles.
 
 ## CHAPITRE VII : REUNIONS, DECISIONS ET REPRESENTATION
 

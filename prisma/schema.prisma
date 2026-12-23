@@ -11,7 +11,9 @@ model User {
   id           String     @id @default(cuid())
   email        String     @unique
   name         String
-  role         String     @default("COMMUNICATION") // PRESIDENT, INNOVATION, COMMUNICATION, FINANCE, TERRAIN
+  role         String     @default("ADMINISTRATION") // CTO, PRESIDENT, VICE_PRESIDENT, TREASURER, ADMINISTRATION, COMMUNICATION, FIELD_LOGISTICS, PARTNERSHIPS, VOLUNTEER_MANAGER, AUDITOR
+  title        String?    // Custom display title if needed
+  phone        String?
   passwordHash String
   active       Boolean    @default(true)
   createdAt    DateTime   @default(now())
@@ -58,9 +60,9 @@ model Donation {
   frequency       String   @default("ONE_TIME") // ONE_TIME, MONTHLY
   amount          Int      @default(0) // XOF
   currency        String   @default("XOF")
-  paymentMethod   String   @default("MTN_MOMO") // MTN_MOMO, MOOV_MONEY, CELTIIS, IN_KIND
+  paymentMethod   String   @default("MTN_MOMO") // MTN_MOMO, CELTIIS, IN_KIND
   providerRef     String?
-  status          String   @default("COMPLETED") // PENDING, COMPLETED, FAILED
+  status          String   @default("COMPLETED") // PENDING, COMPLETED, COLLECTED, DISTRIBUTED, FAILED
   inKindCategory  String?
   inKindDetails   String?
   dropOffPoint    String?
@@ -75,10 +77,61 @@ model SiteSettings {
   actionsCompleted  Int      @default(1)
   activeVolunteers  Int      @default(4)
   officialDocsCount Int      @default(5)
-  mtnNumber         String   @default("")
+  mtnNumber         String   @default("01 90 63 47 71")
   moovNumber        String   @default("")
-  celtiisNumber     String   @default("")
+  celtiisNumber     String   @default("01 40 14 90 74")
+  officialEmail     String   @default("abdulshaf76@gmail.com")
   updatedAt         DateTime @updatedAt
+}
+
+model Expense {
+  id             String   @id @default(cuid())
+  title          String
+  category       String   // VIVRES, SCOLAIRE, HYGIENE, LOGISTIQUE, ADMINISTRATIF
+  amount         Int      // XOF
+  beneficiary    String?
+  receiptRef     String?
+  status         String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  recordedBy     String
+  approvedBy     String?
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+model InventoryItem {
+  id        String   @id @default(cuid())
+  name      String
+  category  String   // VIVRES, VETEMENTS, SCOLAIRE, HYGIENE, AUTRE
+  quantity  Int      @default(0)
+  unit      String   @default("unités")
+  location  String   @default("Stock Womey / Abomey-Calavi")
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+model PartnerOrg {
+  id           String   @id @default(cuid())
+  name         String
+  type         String   // ORPHELINAT, ASSOCIATION, ENTREPRISE, INSTITUTION
+  contactName  String?
+  contactPhone String?
+  location     String?
+  status       String   @default("ACTIVE") // PROSPECT, ACTIVE, ARCHIVED
+  needs        String?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model InternalNote {
+  id         String   @id @default(cuid())
+  title      String
+  category   String   @default("DIRECTIVE") // DIRECTIVE, COMPTE_RENDU, JURIDIQUE, AUDIT
+  content    String
+  authorName String
+  authorRole String
+  createdAt  DateTime @default(now())
 }
 
 model Volunteer {

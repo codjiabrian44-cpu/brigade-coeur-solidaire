@@ -166,14 +166,13 @@ export default function ContactPage() {
             </p>
             <p className="flex items-start gap-2.5 text-xs text-neutral-300">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E11D48]" />
-              Adovié / Womey, Abomey-Calavi, République du Bénin
+              Calavi-Djadjo / Adovié, Abomey-Calavi, République du Bénin
             </p>
-            <p className="text-xs text-neutral-400">
-              {t(
-                "Les numéros officiels pour les dépôts Mobile Money seront ajoutés prochainement.",
-                "Official Mobile Money deposit numbers will be added soon."
-              )}
-            </p>
+            <div className="space-y-1.5 border-t border-white/10 pt-3 font-mono text-[11px] text-neutral-300">
+              <p>MTN MoMo : <span className="text-white">+229 01 90 63 47 71</span></p>
+              <p>Celtiis Cash : <span className="text-white">+229 01 40 14 90 74</span></p>
+              <p>Email : <span className="text-white">abdulshaf76@gmail.com</span></p>
+            </div>
             <div className="flex flex-wrap gap-2 pt-2">
               <a
                 href={SOCIAL_LINKS.tiktok}

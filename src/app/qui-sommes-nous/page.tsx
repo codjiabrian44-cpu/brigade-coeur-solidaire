@@ -22,8 +22,8 @@ export default function AboutPage() {
         </h1>
         <p className="text-sm leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-400">
           {t(
-            "La Brigade Cœur Solidaire est une association humanitaire naissante ayant concrétisé son premier don officiel le 22 novembre 2026 à l'Orphelinat La Cité des Anges à Adovié, avec la Brigade des Jeunes de Womey.",
-            "Brigade Cœur Solidaire is a nascent humanitarian association that delivered its inaugural official donation on November 22, 2026 at Orphelinat La Cité des Anges in Adovié alongside Brigade des Jeunes de Womey."
+            "La Brigade Cœur Solidaire est une association humanitaire naissante ayant concrétisé son premier don officiel le 22 novembre 2026 à l'Orphelinat La Cité des Anges à Adovié, avec la Brigade des Jeunes de Womey. Si nos premiers pas ont soutenu des orphelins, notre aspiration dépasse largement ce seul cadre : nous voulons venir en aide à toutes les couches sociales vulnérables.",
+            "Brigade Cœur Solidaire is a nascent humanitarian association that delivered its inaugural official donation on November 22, 2026 at Orphelinat La Cité des Anges in Adovié alongside Brigade des Jeunes de Womey. While our first mission supported orphans, our aspiration extends far beyond: we aim to uplift all vulnerable social groups."
           )}
         </p>
       </div>
@@ -35,8 +35,8 @@ export default function AboutPage() {
             idx: "01",
             title: t("Mission", "Mission"),
             text: t(
-              "Mobiliser la solidarité citoyenne et digitale pour apporter vivres, fournitures scolaires et kits d'hygiène aux enfants vulnérables.",
-              "Mobilize civic and digital solidarity to deliver food, school supplies, and hygiene kits to vulnerable children."
+              "Mobiliser la solidarité citoyenne et digitale pour apporter vivres, vêtements, fournitures scolaires, kits d'hygiène et accompagnement humain à toutes les couches vulnérables — des orphelinats aux familles en précarité, personnes âgées, mères isolées, jeunes défavorisés et personnes en détresse sociale.",
+              "Mobilize civic and digital solidarity to deliver food, clothing, school supplies, hygiene kits, and human support to all vulnerable groups — from orphanages to low-income families, elderly citizens, single mothers, underprivileged youth, and people in social distress."
             ),
           },
           {
@@ -154,22 +154,22 @@ export default function AboutPage() {
 
         <div className="flex flex-col justify-between rounded-3xl bg-[#0E0E10] p-7 text-white">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[#E8A24A]">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[#E11D48]">
               05 · {t("PARTENAIRES", "PARTNERS")}
             </p>
             <h2 className="mt-4 font-display text-2xl font-semibold">
-              Orphelinat La Cité des Anges & Brigade des Jeunes de Womey
+              Orphelinat La Cité des Anges &amp; Brigade des Jeunes de Womey
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-neutral-400">
               {t(
-                "Nous bâtissons des alliances locales durables basées sur la confiance et la transparence.",
-                "We build lasting local alliances rooted in trust and transparency."
+                "Nos premiers partenaires sur le terrain. La Brigade est ouverte à toute structure œuvrant pour les couches vulnérables (orphelinats, centres sociaux, familles démunies, personnes âgées, santé et éducation).",
+                "Our inaugural field partners. The Brigade welcomes any structure supporting vulnerable groups (orphanages, social centers, families in need, elderly care, health, and education)."
               )}
             </p>
           </div>
           <Link
             href="/partenaires"
-            className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white hover:text-[#E8A24A]"
+            className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white hover:text-[#E11D48]"
           >
             {t("Voir nos partenaires bénéficiaires", "View beneficiary partners")}
             <ArrowUpRight className="h-3.5 w-3.5" />

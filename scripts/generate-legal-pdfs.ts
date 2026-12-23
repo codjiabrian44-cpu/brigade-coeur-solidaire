@@ -152,7 +152,7 @@ async function main() {
 
 Article 2 - Denomination et sigle : L'association prend la denomination officielle de : "BRIGADE COEUR SOLIDAIRE", ayant pour sigle "BCS".
 
-Article 3 - Devise et embleme : La devise de l'association est : "Agir avec le coeur, prouver par les faits - Solidarite, Transparence, Dignité". Son embleme officiel est constitue d'un coeur geometrique carmin traverse d'un ruban d'unite ivoire sur fond encre.
+Article 3 - Devise et embleme : La devise de l'association est : "Un vetement, un sourire — Un coeur, un geste, un sourire". Son embleme officiel est constitue d'un coeur geometrique carmin traverse d'un ruban d'unite ivoire sur fond encre.
 
 Article 4 - Siege social : Le siege social de l'association est fixe a Abomey-Calavi, Quartier [Quartier / Rue / Carre a completer], Departement de l'Atlantique, Republique du Benin. Il peut etre transfere en tout autre lieu du territoire national sur decision du Bureau Executif, soumise a la ratification de la plus prochaine Assemblee Generale.
 
@@ -160,12 +160,12 @@ Article 5 - Duree et champ territorial : L'association est constituee pour une d
     },
     {
       heading: "TITRE II : OBJET SOCIAL - MISSIONS - MOYENS D'ACTION",
-      body: `Article 6 - Objet humanitaire : La Brigade Coeur Solidaire a pour objet principal de promouvoir la solidarite citoyenne active et d'apporter une assistance concrete, reguliere et transparente aux enfants vulnerables, aux orphelinats, aux centres d'accueil et aux familles en situation de precarite au Benin.
+      body: `Article 6 - Objet humanitaire et public beneficiaire : La Brigade Coeur Solidaire a pour objet principal de promouvoir la solidarite citoyenne active et d'apporter une assistance concrete, reguliere et transparente a l'ensemble des couches sociales vulnerables au Benin. Si son action inaugurale du 22 novembre 2026 a beneficie aux enfants d'un orphelinat, l'association n'entend pas limiter son action aux seuls orphelins : elle aspire a soutenir les enfants vulnerables et orphelins, les familles et foyers en situation de precarite, les veuves et meres isolees, les personnes agees en detresse, les personnes en situation de handicap, les malades demunis ainsi que les jeunes et eleves defavorises.
 
 Article 7 - Missions specifiques : Pour atteindre son objet, l'association se donne notamment pour missions :
-1. D'organiser des collectes transparentes de dons financiers (par Mobile Money : MTN, Moov, Celtiis et comptes officiels) et de dons en nature (vivres, vetements, fournitures scolaires, produits d'hygiene et kits de sante) ;
-2. D'accompagner durablement des structures beneficiaires partenaires, a l'instar de l'Orphelinat La Cite des Anges sis a Adovie (Abomey-Calavi), beneficiaire de la premiere action officielle du 22 novembre 2026 ;
-3. De developper des programmes collectifs de parrainage (education, nutrition, hygiene) dans le strict respect de la dignite et de la protection des enfants ;
+1. D'organiser des collectes transparentes de dons financiers (exclusivement par MTN Mobile Money au 01 90 63 47 71 et Celtiis Cash au 01 40 14 90 74, puis compte bancaire / Tresor Public) et de dons en nature (vivres, vetements, fournitures scolaires, produits d'hygiene) au profit de toutes les couches vulnerables ;
+2. D'accompagner durablement des structures et communautes beneficiaires partenaires (orphelinats, centres sociaux, associations de quartiers, foyers demunis, maisons d'accueil), a l'instar de l'Orphelinat La Cite des Anges sis a Adovie (Abomey-Calavi), beneficiaire de la premiere action officielle du 22 novembre 2026 ;
+3. De developper des programmes collectifs de parrainage et d'entraide (education, nutrition, hygiene, soutien social) dans le strict respect de la dignite humaine ;
 4. De sensibiliser la jeunesse a l'engagement citoyen, au benevolat responsable et a la culture de la redevabilite.
 
 Article 8 - Moyens d'action : L'association met en oeuvre ses missions par des campagnes de mobilisation communautaire et numerique (site officiel, TikTok, Facebook), des conventions et autorisations ecrites prealables avec chaque structure partenaire, l'organisation de journees solidaires, ainsi que la publication ouverte de ses justificatifs et bilans d'activites.`,
@@ -201,14 +201,17 @@ Article 15 - Assemblee Generale Ordinaire (AGO) : L'AGO regroupe l'ensemble des 
 
 Article 16 - Assemblee Generale Extraordinaire (AGE) : L'AGE peut etre convoquee a tout moment par le President, a la majorite des deux tiers (2/3) du Bureau Executif, ou a la demande ecrite d'au moins un tiers (1/3) des membres actifs. Elle est seule competente pour modifier les Statuts, prononcer la dissolution ou decider la fusion de l'association, a la majorite qualifiee des deux tiers (2/3) des membres presents.
 
-Article 17 - Composition et mandat du Bureau Executif : Le Bureau Executif est elu par l'Assemblee Generale pour un mandat de deux (2) ans renouvelable. Il est compose de sept (7) postes cles :
-1. Un(e) President(e) & Initiateur ;
-2. Un(e) Vice-President(e) ;
-3. Un(e) Charge(e) du Pole Administration (Secretaire General) ;
-4. Un(e) Tresorier(e) General(e) (assiste eventuellement d'un Adjoint) ;
-5. Un(e) Porte-Parole & Charge(e) de Communication ;
-6. Un(e) Charge(e) du Pole Innovation & Digital ;
-7. Un(e) Charge(e) du Pole Terrain & Logistique.
+Article 17 - Composition et mandat du Bureau Executif (10 roles structurels) : Le Bureau Executif et les responsables de poles sont elus par l'Assemblee Generale pour un mandat de deux (2) ans renouvelable. L'organisation comprend dix (10) roles distincts :
+1. President & Initiateur (AFFO Abdul-Shafik) ;
+2. Vice-President(e) & Coordination (AWUTEY Kafuy) ;
+3. CTO — Directeur Technique & Innovation (Brian CODJIA) ;
+4. Tresorier General ;
+5. Secretaire General / Charge du Pole Administration ;
+6. Porte-Parole & Charge de Communication (AWUTEY Chadia) ;
+7. Responsable Terrain & Logistique ;
+8. Charge Partenariats & Mecenat ;
+9. Responsable Benevoles & Communaute ;
+10. Commissaire aux Comptes & Conformite (organe de controle independant).
 
 Article 18 - Attributions principales du Bureau Executif :
 - Le President (AFFO Abdul-Shafik) : represente l'association dans tous les actes de la vie civile et juridique, ordonnance les depenses, preside les reunions et signe les conventions officielles ;
@@ -217,7 +220,7 @@ Article 18 - Attributions principales du Bureau Executif :
 - Le Tresorier General : encaisse les cotisations hebdomadaires (500 FCFA) et les dons, tient une comptabilite reguliere, co-signe tout retrait bancaire ou au Tresor Public avec le President, et presente le bilan financier annuel ;
 - La Porte-Parole (AWUTEY Chadia) : porte la communication officielle, gere les relations presse et l'image publique ;
 - Le Charge du Pole Innovation (Brian CODJIA) : administre la plateforme numerique officielle, garantit la securite informatique, les outils de tracabilite et l'audit des acces ;
-- Le Charge du Pole Terrain : organise la logistique des collectes en nature, evalue les besoins des orphelinats et supervise les remises.
+- Le Charge du Pole Terrain : organise la logistique des collectes en nature, evalue les besoins des structures et communautes vulnerables (orphelinats, familles, centres sociaux) et supervise les remises.
 
 Article 19 - Gratuité des fonctions : Les fonctions des membres du Bureau Executif sont strictement benevoles. Seuls les frais de mission dument justifies et prealablement approuves peuvent donner lieu a remboursement sur pieces comptables.
 
@@ -227,7 +230,7 @@ Article 20 - Commissariat aux Comptes : L'Assemblee Generale designe un (1) ou d
       heading: "TITRE V : RESSOURCES FINANCIERES - COMPTABILITE - TRESOR PUBLIC",
       body: `Article 21 - Origine des ressources : Les ressources de la Brigade Coeur Solidaire proviennent :
 1. Des cotisations hebdomadaires obligatoires des membres actifs (500 FCFA par semaine) ;
-2. Des dons manuels, dons financiers par Mobile Money (MTN Mobile Money, Moov Money, Celtiis Cash) et dons en nature ;
+2. Des dons manuels, dons financiers par Mobile Money (MTN Mobile Money : 01 90 63 47 71 et Celtiis Cash : 01 40 14 90 74 uniquement pour le moment) et dons en nature ;
 3. Des contributions issues des programmes de parrainage collectif ;
 4. Des subventions publiques, appuis d'ONG ou partenariats d'entreprises conformes aux lois de la Republique du Benin ;
 5. Des recettes issues d'activites de mobilisation solidaires autorisees par la loi.
@@ -265,7 +268,11 @@ AFFO Abdul-Shafik                                   AWUTEY Kafuy
   // =========================================================================
   const pvSections = [
     {
-      heading: "PROCES-VERBAL DE L'ASSEMBLEE GENERALE CONSTITUTIVE ET D'ELECTION DU BUREAU EXECUTIF",
+      heading: "NOTE PREALABLE IMPORTANTE — MODELE PREPARATOIRE (AUCUNE AG TENUE A CE JOUR)",
+      body: `ATTENTION : Le present document constitue un MODELE PREPARATOIRE OFFICIEL etabli en amont de l'Assemblee Generale Constitutive de la Brigade Coeur Solidaire. Aucune Assemblee Generale n'ayant encore ete tenue a ce jour, les champs entre crochets [ ... ] devront etre completes, votes et signes le jour effectif de la reunion constitutive afin de constituer le dossier de depot a la Prefecture / MISP et au Tresor Public.`,
+    },
+    {
+      heading: "PROCES-VERBAL DE L'ASSEMBLEE GENERALE CONSTITUTIVE (TRAME A COMPLETER LE JOUR DE L'AG)",
       body: `L'an deux mille vingt-six (2026), le [Jour et Mois a completer], a [Heure de debut] heures precises, les membres fondateurs et sympathisants engages de l'association humanitaire en constitution denommee "BRIGADE COEUR SOLIDAIRE" (sigle : BCS) se sont reunis en Assemblee Generale Constitutive a Abomey-Calavi, Quartier [Adresse exacte a completer], Departement de l'Atlantique, Republique du Benin.
 
 Il a ete etabli une feuille de presence emargee par chaque participant entrant en seance et annexee au present proces-verbal.
@@ -389,7 +396,7 @@ Article 9 - Confidentialite : Les membres ayant acces aux donnees personnelles d
       heading: "CHAPITRE IV : COTISATION HEBDOMADAIRE OBLIGATOIRE (500 FCFA / SEMAINE)",
       body: `Article 10 - Principe et montant : Tout membre actif benevole de la Brigade Coeur Solidaire s'engage personnellement a verser chaque semaine une cotisation solidaire de cinq cents (500) francs CFA (soit environ 2 000 FCFA par mois).
 
-Article 11 - Moyens de reglement : Les cotisations sont versees sur les numeros officiels Mobile Money de l'association (MTN Mobile Money, Moov Money ou Celtiis Cash) ou remises en main propre au Tresorier contre enregistrement immediat dans le tableau de bord de tresorerie.
+Article 11 - Moyens de reglement : Les cotisations sont versees exclusivement sur les numeros officiels Mobile Money de l'association (MTN Mobile Money : 01 90 63 47 71 ou Celtiis Cash : 01 40 14 90 74) ou remises en main propre au Tresorier contre enregistrement immediat dans le tableau de bord de tresorerie.
 
 Article 12 - Suivi nominatif et transparence : Le Tresorier tient a jour le registre numerique des cotisations indiquant pour chaque membre : son nom, son pole, le nombre de semaines reglees et le montant cumule verse. Un recapitulatif global des cotisations encaissees est communique mensuellement au Bureau Executif.
 
@@ -397,7 +404,7 @@ Article 13 - Retards et solidarite interne : Tout membre rencontrant une difficu
     },
     {
       heading: "CHAPITRE V : GESTION DES DONS FINANCIERS ET DES DONS EN NATURE",
-      body: `Article 14 - Dons financiers : Tous les dons financiers sont collectes exclusivement via les numeros officiels MTN Mobile Money, Moov Money et Celtiis Cash ou sur le compte bancaire / Tresor Public de l'association. Aucun membre n'est autorise a recevoir un don sur un compte personnel sans mandat ecrit prealable du President et du Tresorier.
+      body: `Article 14 - Dons financiers : Tous les dons financiers sont collectes exclusivement via les numeros officiels MTN Mobile Money (01 90 63 47 71) et Celtiis Cash (01 40 14 90 74) ou sur le futur compte bancaire / Tresor Public de l'association. Aucun membre n'est autorise a recevoir un don sur un compte personnel sans mandat ecrit prealable du President et du Tresorier.
 
 Article 15 - Delivrance de recus : Chaque don enregistre sur la plateforme genere un recu numerote officiel au format PDF (reference BCS-AAAA-XXXX). Les justificatifs d'achats (factures de vivres, fournitures scolaires, kits d'hygiene) sont obligatoirement conserves et archives par le Tresorier.
 
@@ -415,7 +422,7 @@ Article 20 - Pole Innovation & Digital : Dirige par le Charge du Pole Innovation
 
 Article 21 - Pole Communication & Medias : Dirige par la Porte-Parole (AWUTEY Chadia), il anime les comptes officiels TikTok, Facebook et futurs reseaux (LinkedIn), redige les articles d'actualites, modere les commentaires publics et assure les relations avec la presse locale.
 
-Article 22 - Pole Terrain & Logistique : Il identifie les besoins prioritaires des orphelinats partenaires, organise le tri et le conditionnement des dons en nature, planifie les deplacements et encadre le bon deroulement des ceremonies de remise officielle.`,
+Article 22 - Pole Terrain & Logistique : Il identifie les besoins prioritaires des structures et couches vulnerables accompagnees (orphelinats, familles en precarite, personnes agees, centres communautaires), organise le tri et le conditionnement des dons en nature, planifie les deplacements et encadre le bon deroulement des remises officielles.`,
     },
     {
       heading: "CHAPITRE VII : REUNIONS, DECISIONS ET REPRESENTATION",
@@ -442,20 +449,20 @@ AFFO Abdul-Shafik                                   [Nom complet et Signature]`,
 
   const p1 = await renderPdf(
     path.join(pubDir, "statuts_brigade_coeur_solidaire.pdf"),
-    "Statuts Officiels de l'Association Brigade Coeur Solidaire",
-    "Loi du 1er juillet 1901 (Republique du Benin) — 7 Titres, 29 Articles — Dossier Prefecture & Tresor Public",
+    "PROJET DE STATUTS — Association Brigade Coeur Solidaire",
+    "Loi du 1er juillet 1901 (Benin) — 7 Titres, 29 Articles — Pret a adoption lors de la future AG Constitutive",
     statutsSections
   );
   const p2 = await renderPdf(
     path.join(pubDir, "pv_bureau_executif_brigade_coeur_solidaire.pdf"),
-    "Proces-Verbal de l'Assemblee Generale Constitutive et du Bureau Executif",
-    "Creation officielle, adoption des Statuts/RI, election du Bureau Executif & Annexes legales",
+    "MODELE DE PROCES-VERBAL D'AG CONSTITUTIVE (A REMPLIR LE JOUR DE L'AG)",
+    "Document preparatoire (aucune AG tenue a ce jour) — 6 Resolutions & Annexes Prefecture / Tresor Public",
     pvSections
   );
   const p3 = await renderPdf(
     path.join(pubDir, "reglement_interieur_brigade_coeur_solidaire.pdf"),
-    "Reglement Interieur Complet — Brigade Coeur Solidaire",
-    "8 Chapitres, 28 Articles — Ethique, Protection de l'Enfance, Cotisation 500 FCFA/sem., Poles & Discipline",
+    "PROJET DE REGLEMENT INTERIEUR — Brigade Coeur Solidaire",
+    "8 Chapitres, 28 Articles — Pret a adoption en AG — 10 Roles, Cotisation 500 FCFA/sem., MTN & Celtiis",
     reglementSections
   );
 

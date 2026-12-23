@@ -14,7 +14,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const session = await getCurrentSession();
-  if (!session || !hasPermission(session.role, "cms:write")) {
+  if (!session || (!hasPermission(session.role, "cms:write") && !hasPermission(session.role, "editorial:write"))) {
     return NextResponse.json({ error: "Accès non autorisé." }, { status: 403 });
   }
 
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   const session = await getCurrentSession();
-  if (!session || !hasPermission(session.role, "cms:write")) {
+  if (!session || (!hasPermission(session.role, "cms:write") && !hasPermission(session.role, "editorial:write"))) {
     return NextResponse.json({ error: "Accès non autorisé." }, { status: 403 });
   }
   const id = req.nextUrl.searchParams.get("id");

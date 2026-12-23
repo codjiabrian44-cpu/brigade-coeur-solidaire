@@ -16,6 +16,12 @@ export default function PartnersPage() {
       <h1 className="mt-5 font-display text-4xl font-semibold sm:text-5xl">
         {t("Structures accompagnées & alliés terrain.", "Partner structures & grassroots allies.")}
       </h1>
+      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+        {t(
+          "Notre première action officielle a soutenu l'Orphelinat La Cité des Anges, mais les orphelins ne sont pas la seule couche vulnérable que nous aspirons à aider. La Brigade a vocation à accompagner également les familles en précarité, les personnes âgées isolées, les mères seules, les personnes en situation de handicap, les malades démunis et les centres communautaires.",
+          "Our inaugural official mission supported Orphelinat La Cité des Anges, yet orphans are not the only vulnerable group we aspire to assist. The Brigade also aims to support low-income families, isolated seniors, single mothers, people with disabilities, vulnerable patients, and community centers."
+        )}
+      </p>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
         <Reveal className="space-y-5 lg:col-span-7">

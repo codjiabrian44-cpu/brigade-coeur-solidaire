@@ -106,8 +106,8 @@ export function HomeClient({ stats, featuredAction, articles, donorWall }: HomeC
           <Reveal delay={0.12} className="space-y-6 border-t hairline pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
             <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
               {t(
-                "Brigade Cœur Solidaire est une association humanitaire jeune et transparente. Chaque collecte est encadrée par des autorisations officielles publiques et orientée directement vers le terrain.",
-                "Brigade Cœur Solidaire is a young, transparent humanitarian association. Every drive is backed by public official authorizations and directed straight to the field."
+                "Brigade Cœur Solidaire est une association humanitaire jeune et transparente. Si notre premier don a accompagné les enfants d'un orphelinat, notre vocation s'étend à toutes les couches vulnérables : familles en précarité, personnes âgées, mères isolées, jeunes en difficulté et centres d'accueil.",
+                "Brigade Cœur Solidaire is a young, transparent humanitarian association. While our inaugural drive supported orphanage children, our mission extends to all vulnerable communities: families in precarity, the elderly, single mothers, underprivileged youth, and care centers."
               )}
             </p>
             <div className="flex flex-wrap items-center gap-3">
@@ -298,6 +298,60 @@ export function HomeClient({ stats, featuredAction, articles, donorWall }: HomeC
           >
             {t("Histoire, pôles & charte éthique", "Story, hubs & ethics charter")} →
           </Link>
+        </div>
+
+        <div className="mt-8 rounded-2xl border hairline bg-white p-6 sm:p-8 dark:bg-[#141417]">
+          <div className="flex flex-col justify-between gap-4 border-b hairline pb-5 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E11D48]">
+                {t("VOCATION HUMANITAIRE GLOBALE", "BROAD HUMANITARIAN VOCATION")}
+              </p>
+              <h2 className="mt-1.5 font-display text-2xl font-semibold sm:text-3xl">
+                {t(
+                  "Au-delà des orphelinats : toutes les couches vulnérables.",
+                  "Beyond orphanages: every vulnerable community."
+                )}
+              </h2>
+            </div>
+            <p className="max-w-md text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              {t(
+                "Notre action inaugurale du 22 novembre auprès d'orphelins n'est qu'un premier pas. La Brigade aspire à tendre la main à chaque personne en situation de fragilité sociale ou matérielle.",
+                "Our inaugural Nov 22 mission with orphans is only the beginning. The Brigade aspires to support every group facing social or material vulnerability."
+              )}
+            </p>
+          </div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                idx: "01",
+                title: t("Orphelins & Enfants vulnérables", "Orphans & Vulnerable Children"),
+                desc: t("Première mission réalisée à La Cité des Anges ; suivi continu en vivres, vêtements et scolarité.", "First mission delivered at La Cité des Anges; ongoing food, clothing, and education support."),
+              },
+              {
+                idx: "02",
+                title: t("Familles & Foyers en précarité", "Families in Precarity"),
+                desc: t("Soutien alimentaire d'urgence, vêtements et biens de première nécessité pour les ménages démunis.", "Emergency food relief, clothing, and essential goods for low-income households."),
+              },
+              {
+                idx: "03",
+                title: t("Personnes âgées, Veuves & Mères isolées", "Elderly, Widows & Single Mothers"),
+                desc: t("Accompagnement humain, produits d'hygiène et lutte contre l'isolement social.", "Compassionate outreach, hygiene kits, and relief from social isolation."),
+              },
+              {
+                idx: "04",
+                title: t("Jeunes, Handicap & Détresse sanitaire", "Youth, Disability & Medical Distress"),
+                desc: t("Appui aux élèves défavorisés, personnes en situation de handicap et patients en difficulté.", "Support for underprivileged students, people with disabilities, and vulnerable patients."),
+              },
+            ].map((group) => (
+              <div key={group.idx} className="rounded-xl border hairline bg-[#FAF9F6] p-4 dark:bg-[#0C0C0E]">
+                <span className="font-mono text-[10px] font-bold text-[#E11D48]">{group.idx}</span>
+                <h3 className="mt-2 font-display text-sm font-semibold">{group.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {group.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

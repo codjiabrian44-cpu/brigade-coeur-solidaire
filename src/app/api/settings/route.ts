@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentSession } from "@/lib/auth";
+import { hasPermission } from "@/lib/rbac";
 import { recordAuditLog } from "@/lib/audit";
 
 export async function GET() {
@@ -13,9 +14,10 @@ export async function GET() {
       actionsCompleted: 1,
       activeVolunteers: 4,
       officialDocsCount: 5,
-      mtnNumber: "",
+      mtnNumber: "01 90 63 47 71",
       moovNumber: "",
-      celtiisNumber: "",
+      celtiisNumber: "01 40 14 90 74",
+      officialEmail: "abdulshaf76@gmail.com",
     },
   });
   return NextResponse.json({ settings });
@@ -23,20 +25,20 @@ export async function GET() {
 
 export async function PATCH(req: NextRequest) {
   const session = await getCurrentSession();
-  if (
-    !session ||
-    !["PRESIDENT", "INNOVATION", "ADMINISTRATION", "TREASURER", "FINANCE"].includes(session.role)
-  ) {
+  if (!session) {
+    return NextResponse.json({ error: "Authentification requise." }, { status: 401 });
+  }
+  const canEditMetrics = hasPermission(session.role, "settings:metrics");
+  const canEditNumbers = hasPermission(session.role, "settings:numbers");
+
+  if (!canEditMetrics && !canEditNumbers) {
     return NextResponse.json({ error: "Accès non autorisé." }, { status: 403 });
   }
 
   try {
     const body = await req.json();
-    const canEditNumbers = ["PRESIDENT", "INNOVATION", "TREASURER", "FINANCE"].includes(session.role);
-    const canEditStats = ["PRESIDENT", "INNOVATION", "ADMINISTRATION"].includes(session.role);
-
     const data: Record<string, unknown> = {};
-    if (canEditStats) {
+    if (canEditMetrics) {
       if (body.childrenSupported !== undefined) data.childrenSupported = Math.max(0, Number(body.childrenSupported));
       if (body.actionsCompleted !== undefined) data.actionsCompleted = Math.max(0, Number(body.actionsCompleted));
       if (body.activeVolunteers !== undefined) data.activeVolunteers = Math.max(0, Number(body.activeVolunteers));
@@ -44,8 +46,8 @@ export async function PATCH(req: NextRequest) {
     }
     if (canEditNumbers) {
       if (body.mtnNumber !== undefined) data.mtnNumber = String(body.mtnNumber).trim();
-      if (body.moovNumber !== undefined) data.moovNumber = String(body.moovNumber).trim();
       if (body.celtiisNumber !== undefined) data.celtiisNumber = String(body.celtiisNumber).trim();
+      if (body.officialEmail !== undefined) data.officialEmail = String(body.officialEmail).trim();
     }
 
     const updated = await prisma.siteSettings.upsert({
@@ -57,9 +59,10 @@ export async function PATCH(req: NextRequest) {
         actionsCompleted: Number(body.actionsCompleted ?? 1),
         activeVolunteers: Number(body.activeVolunteers ?? 4),
         officialDocsCount: Number(body.officialDocsCount ?? 5),
-        mtnNumber: String(body.mtnNumber ?? ""),
-        moovNumber: String(body.moovNumber ?? ""),
-        celtiisNumber: String(body.celtiisNumber ?? ""),
+        mtnNumber: String(body.mtnNumber ?? "01 90 63 47 71"),
+        moovNumber: "",
+        celtiisNumber: String(body.celtiisNumber ?? "01 40 14 90 74"),
+        officialEmail: String(body.officialEmail ?? "abdulshaf76@gmail.com"),
       },
     });
 

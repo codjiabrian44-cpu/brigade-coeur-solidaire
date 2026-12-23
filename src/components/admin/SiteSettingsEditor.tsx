@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Save, CheckCircle2 } from "lucide-react";
 import type { SiteSettingsData } from "./types";
 
@@ -18,20 +18,41 @@ export function SiteSettingsEditor({
   const [form, setForm] = useState<SiteSettingsData>(settings);
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    setForm(settings);
+  }, [settings]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     setSavedMsg("");
+    setErrorMsg("");
     try {
+      const payload: Record<string, unknown> = {};
+      if (canEditMetrics) {
+        payload.childrenSupported = form.childrenSupported;
+        payload.actionsCompleted = form.actionsCompleted;
+        payload.activeVolunteers = form.activeVolunteers;
+        payload.officialDocsCount = form.officialDocsCount;
+      }
+      if (canEditNumbers) {
+        payload.mtnNumber = form.mtnNumber;
+        payload.celtiisNumber = form.celtiisNumber;
+        payload.officialEmail = form.officialEmail;
+      }
       const res = await fetch("/api/settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
       if (res.ok) {
-        setSavedMsg("Paramètres mis à jour en direct sur le site public !");
+        setSavedMsg("Paramètres publiés en direct sur le site public.");
         await onSaved();
+      } else {
+        const err = await res.json();
+        setErrorMsg(err.error || "Erreur lors de l'enregistrement.");
       }
     } finally {
       setSaving(false);
@@ -39,127 +60,109 @@ export function SiteSettingsEditor({
   };
 
   return (
-    <form onSubmit={handleSave} className="space-y-6 rounded-3xl border hairline bg-white p-6 sm:p-8 dark:bg-[#141417]">
-      <div>
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#E11D48]">
-          MISE À JOUR EN DIRECT DU SITE PUBLIC
-        </p>
-        <h2 className="mt-1 font-display text-2xl font-semibold">
-          {canEditMetrics && canEditNumbers
-            ? "Chiffres officiels & Numéros Mobile Money"
-            : canEditMetrics
-              ? "Chiffres officiels affichés sur l'accueil"
-              : "Numéros officiels de dépôt (MTN, Moov, Celtiis)"}
-        </h2>
+    <form
+      onSubmit={handleSave}
+      className="space-y-6 rounded-2xl border hairline bg-white p-6 sm:p-8 dark:bg-[#141417]"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b hairline pb-4">
+        <div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E11D48]">
+            SYNCHRONISATION EN DIRECT
+          </p>
+          <h2 className="mt-1 font-display text-xl font-semibold sm:text-2xl">
+            {canEditMetrics && canEditNumbers
+              ? "Chiffres officiels & Canaux MTN / Celtiis"
+              : canEditMetrics
+                ? "Chiffres officiels affichés sur le site public"
+                : "Numéros officiels MTN MoMo, Celtiis Cash & Email"}
+          </h2>
+        </div>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+          MTN &amp; Celtiis uniquement
+        </span>
       </div>
 
       {canEditMetrics && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <label className="font-mono text-[10px] uppercase text-neutral-500">
-              Enfants accompagnés
-            </label>
-            <input
-              type="number"
-              min={0}
-              value={form.childrenSupported}
-              onChange={(e) => setForm({ ...form, childrenSupported: Number(e.target.value) })}
-              className="mt-1 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 text-sm font-bold focus:border-[#E11D48] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label className="font-mono text-[10px] uppercase text-neutral-500">
-              Actions réalisées
-            </label>
-            <input
-              type="number"
-              min={0}
-              value={form.actionsCompleted}
-              onChange={(e) => setForm({ ...form, actionsCompleted: Number(e.target.value) })}
-              className="mt-1 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 text-sm font-bold focus:border-[#E11D48] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label className="font-mono text-[10px] uppercase text-neutral-500">
-              Équipe & Bénévoles
-            </label>
-            <input
-              type="number"
-              min={0}
-              value={form.activeVolunteers}
-              onChange={(e) => setForm({ ...form, activeVolunteers: Number(e.target.value) })}
-              className="mt-1 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 text-sm font-bold focus:border-[#E11D48] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label className="font-mono text-[10px] uppercase text-neutral-500">
-              Documents PDF
-            </label>
-            <input
-              type="number"
-              min={0}
-              value={form.officialDocsCount}
-              onChange={(e) => setForm({ ...form, officialDocsCount: Number(e.target.value) })}
-              className="mt-1 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 text-sm font-bold focus:border-[#E11D48] focus:outline-none"
-            />
-          </div>
+          {[
+            { key: "childrenSupported", label: "Enfants accompagnés" },
+            { key: "actionsCompleted", label: "Actions réalisées" },
+            { key: "activeVolunteers", label: "Équipe & Bénévoles" },
+            { key: "officialDocsCount", label: "Documents PDF" },
+          ].map((field) => (
+            <div key={field.key} className="rounded-xl border hairline bg-[#FAF9F6] p-3.5 dark:bg-[#0C0C0E]">
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                {field.label}
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={form[field.key as keyof SiteSettingsData] as number}
+                onChange={(e) =>
+                  setForm({ ...form, [field.key]: Math.max(0, Number(e.target.value)) })
+                }
+                className="mt-2 w-full border-b hairline bg-transparent pb-1 font-display text-2xl font-semibold focus:border-[#E11D48] focus:outline-none"
+              />
+            </div>
+          ))}
         </div>
       )}
 
       {canEditNumbers && (
-        <div className="grid gap-4 border-t hairline pt-5 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="font-mono text-[10px] uppercase text-neutral-500">
-              Numéro MTN Mobile Money
+            <label className="block font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+              MTN Mobile Money (Bénin)
             </label>
             <input
               type="text"
               value={form.mtnNumber}
               onChange={(e) => setForm({ ...form, mtnNumber: e.target.value })}
-              placeholder="+229 01 ..."
-              className="mt-1 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 text-sm focus:border-[#E11D48] focus:outline-none"
+              placeholder="01 90 63 47 71"
+              className="mt-1.5 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 font-mono text-sm focus:border-[#E11D48] focus:outline-none"
             />
           </div>
           <div>
-            <label className="font-mono text-[10px] uppercase text-neutral-500">
-              Numéro Moov Money
-            </label>
-            <input
-              type="text"
-              value={form.moovNumber}
-              onChange={(e) => setForm({ ...form, moovNumber: e.target.value })}
-              placeholder="+229 01 ..."
-              className="mt-1 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 text-sm focus:border-[#E11D48] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label className="font-mono text-[10px] uppercase text-neutral-500">
-              Numéro Celtiis Cash
+            <label className="block font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+              Celtiis Cash (Bénin)
             </label>
             <input
               type="text"
               value={form.celtiisNumber}
               onChange={(e) => setForm({ ...form, celtiisNumber: e.target.value })}
-              placeholder="+229 01 ..."
-              className="mt-1 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 text-sm focus:border-[#E11D48] focus:outline-none"
+              placeholder="01 40 14 90 74"
+              className="mt-1.5 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 font-mono text-sm focus:border-[#E11D48] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+              Email officiel public
+            </label>
+            <input
+              type="email"
+              value={form.officialEmail || ""}
+              onChange={(e) => setForm({ ...form, officialEmail: e.target.value })}
+              placeholder="abdulshaf76@gmail.com"
+              className="mt-1.5 w-full rounded-xl border hairline bg-transparent px-4 py-2.5 text-sm focus:border-[#E11D48] focus:outline-none"
             />
           </div>
         </div>
       )}
 
       {savedMsg && (
-        <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
           <CheckCircle2 className="h-4 w-4" /> {savedMsg}
         </p>
       )}
+      {errorMsg && <p className="text-xs font-semibold text-[#E11D48]">{errorMsg}</p>}
 
       <button
         type="submit"
         disabled={saving}
-        className="inline-flex items-center gap-2 rounded-full bg-[#E11D48] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#BE123C]"
+        className="inline-flex items-center gap-2 rounded-full bg-[#0E0E10] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#E11D48] disabled:opacity-50 dark:bg-white dark:text-[#0E0E10] dark:hover:bg-[#E11D48] dark:hover:text-white"
       >
         <Save className="h-3.5 w-3.5" />
-        {saving ? "Enregistrement..." : "Publier les modifications"}
+        {saving ? "Publication..." : "Enregistrer & Publier"}
       </button>
     </form>
   );

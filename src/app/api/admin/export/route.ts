@@ -18,7 +18,25 @@ export async function GET(req: NextRequest) {
   const target = req.nextUrl.searchParams.get("type") || "donations";
   let csv = "\uFEFF"; // UTF-8 BOM for Excel compatibility
 
-  if (target === "contributions") {
+  if (target === "expenses") {
+    const rows = await prisma.expense.findMany({ orderBy: { createdAt: "desc" } });
+    csv += "Libelle,Categorie,Montant_XOF,Beneficiaire,Justificatif,Statut,EnregistrePar,ValidePar,Date\n";
+    for (const e of rows) {
+      csv += [
+        e.title,
+        e.category,
+        e.amount,
+        e.beneficiary || "",
+        e.receiptRef || "",
+        e.status,
+        e.recordedBy,
+        e.approvedBy || "",
+        e.createdAt.toISOString().slice(0, 10),
+      ]
+        .map(escapeCsv)
+        .join(",") + "\n";
+    }
+  } else if (target === "contributions") {
     const rows = await prisma.weeklyContribution.findMany({
       orderBy: { paidAt: "desc" },
       include: { member: { select: { fullName: true, email: true, pole: true } } },

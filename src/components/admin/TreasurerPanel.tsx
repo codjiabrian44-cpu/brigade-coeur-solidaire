@@ -55,7 +55,7 @@ export function TreasurerContributionsPanel({
       {/* Add Volunteer to 500 FCFA Weekly Ledger */}
       <form
         onSubmit={addMember}
-        className="rounded-3xl border hairline bg-white p-6 dark:bg-[#141417]"
+        className="rounded-2xl border hairline bg-white p-6 dark:bg-[#141417]"
       >
         <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#E11D48]">
           AJOUTER UN MEMBRE BÉNÉVOLE AU SUIVI (500 FCFA / SEMAINE)
@@ -96,7 +96,7 @@ export function TreasurerContributionsPanel({
       </form>
 
       {/* Ledger Table */}
-      <div className="rounded-3xl border hairline bg-white p-6 dark:bg-[#141417]">
+      <div className="rounded-2xl border hairline bg-white p-6 dark:bg-[#141417]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-xl font-semibold">

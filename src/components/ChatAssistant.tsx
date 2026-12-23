@@ -27,12 +27,12 @@ export function ChatAssistant() {
 
   const replyFor = (query: string): ChatMsg => {
     const q = query.toLowerCase();
-    if (q.includes("don") || q.includes("momo") || q.includes("moov") || q.includes("pay")) {
+    if (q.includes("don") || q.includes("momo") || q.includes("celtiis") || q.includes("pay")) {
       return {
         from: "bot",
         text: t(
-          "Vous pouvez faire un don financier (MTN MoMo, Moov Money, Carte — mode simulation prêt) ou en nature avec reçu PDF automatique.",
-          "Donate via MTN MoMo, Moov Money, Card (simulation mode ready), or in-kind with an automatic PDF receipt."
+          "Dépôt direct sans compte sur MTN Mobile Money (+229 01 90 63 47 71) ou Celtiis Cash (+229 01 40 14 90 74), ou don en nature avec collecte sur votre localisation.",
+          "Direct deposit (no account needed) via MTN Mobile Money (+229 01 90 63 47 71) or Celtiis Cash (+229 01 40 14 90 74), or in-kind donation with pickup at your location."
         ),
         link: { href: "/faire-un-don", label: t("Aller sur Faire un don →", "Go to Donate →") },
       };

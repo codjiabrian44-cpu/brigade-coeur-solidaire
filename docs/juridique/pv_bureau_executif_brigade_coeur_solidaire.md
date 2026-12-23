@@ -1,6 +1,10 @@
 # Procès-Verbal de l'Assemblée Générale Constitutive & du Bureau Exécutif
 
-## PROCES-VERBAL DE L'ASSEMBLEE GENERALE CONSTITUTIVE ET D'ELECTION DU BUREAU EXECUTIF
+## NOTE PREALABLE IMPORTANTE — MODELE PREPARATOIRE (AUCUNE AG TENUE A CE JOUR)
+
+ATTENTION : Le present document constitue un MODELE PREPARATOIRE OFFICIEL etabli en amont de l'Assemblee Generale Constitutive de la Brigade Coeur Solidaire. Aucune Assemblee Generale n'ayant encore ete tenue a ce jour, les champs entre crochets [ ... ] devront etre completes, votes et signes le jour effectif de la reunion constitutive afin de constituer le dossier de depot a la Prefecture / MISP et au Tresor Public.
+
+## PROCES-VERBAL DE L'ASSEMBLEE GENERALE CONSTITUTIVE (TRAME A COMPLETER LE JOUR DE L'AG)
 
 L'an deux mille vingt-six (2026), le [Jour et Mois a completer], a [Heure de debut] heures precises, les membres fondateurs et sympathisants engages de l'association humanitaire en constitution denommee "BRIGADE COEUR SOLIDAIRE" (sigle : BCS) se sont reunis en Assemblee Generale Constitutive a Abomey-Calavi, Quartier [Adresse exacte a completer], Departement de l'Atlantique, Republique du Benin.
 

@@ -27,7 +27,7 @@ export default function DonatePage() {
   const [type, setType] = useState<"CASH" | "IN_KIND">("CASH");
   const [frequency, setFrequency] = useState<"ONE_TIME" | "MONTHLY">("ONE_TIME");
   const [amount, setAmount] = useState<number>(5000);
-  const [paymentMethod, setPaymentMethod] = useState<"MTN_MOMO" | "MOOV_MONEY" | "CELTIIS">("MTN_MOMO");
+  const [paymentMethod, setPaymentMethod] = useState<"MTN_MOMO" | "CELTIIS">("MTN_MOMO");
   const [donorName, setDonorName] = useState("");
   const [donorEmail, setDonorEmail] = useState("");
   const [donorPhone, setDonorPhone] = useState("");
@@ -41,7 +41,7 @@ export default function DonatePage() {
   const [website, setWebsite] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [numbers, setNumbers] = useState({ mtnNumber: "", moovNumber: "", celtiisNumber: "" });
+  const [numbers, setNumbers] = useState({ mtnNumber: "01 90 63 47 71", celtiisNumber: "01 40 14 90 74" });
   const [result, setResult] = useState<{
     receiptNumber: string;
     receiptUrl: string;
@@ -54,9 +54,8 @@ export default function DonatePage() {
       .then((d) => {
         if (d?.settings) {
           setNumbers({
-            mtnNumber: d.settings.mtnNumber || "",
-            moovNumber: d.settings.moovNumber || "",
-            celtiisNumber: d.settings.celtiisNumber || "",
+            mtnNumber: d.settings.mtnNumber || "01 90 63 47 71",
+            celtiisNumber: d.settings.celtiisNumber || "01 40 14 90 74",
           });
         }
       })
@@ -64,11 +63,7 @@ export default function DonatePage() {
   }, []);
 
   const currentNumber =
-    paymentMethod === "MTN_MOMO"
-      ? numbers.mtnNumber
-      : paymentMethod === "MOOV_MONEY"
-        ? numbers.moovNumber
-        : numbers.celtiisNumber;
+    paymentMethod === "MTN_MOMO" ? numbers.mtnNumber : numbers.celtiisNumber;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,8 +118,8 @@ export default function DonatePage() {
         </h1>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
           {t(
-            "Dépôt direct par MTN Mobile Money, Moov Money ou Celtiis Cash (aucune carte bancaire requise), ou don en nature avec collecte organisée sur votre localisation.",
-            "Direct deposit via MTN Mobile Money, Moov Money, or Celtiis Cash (no bank card required), or in-kind donation with pickup arranged at your location."
+            "Dépôt direct par MTN Mobile Money ou Celtiis Cash uniquement (aucune carte bancaire, aucun compte à créer), ou don en nature avec collecte sur votre localisation.",
+            "Direct deposit via MTN Mobile Money or Celtiis Cash only (no bank card, no account required), or in-kind donation with pickup at your location."
           )}
         </p>
       </div>
@@ -196,21 +191,20 @@ export default function DonatePage() {
 
               {type === "CASH" ? (
                 <>
-                  {/* Operator Choice: MTN / Moov / Celtiis ONLY */}
+                  {/* Operator Choice: MTN & Celtiis ONLY */}
                   <div>
                     <label className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-500">
-                      {t("1. Choisissez le réseau (MTN, Moov ou Celtiis uniquement)", "1. Select network (MTN, Moov, or Celtiis only)")}
+                      {t("1. Choisissez le réseau (MTN & Celtiis uniquement)", "1. Select network (MTN & Celtiis only)")}
                     </label>
-                    <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
                       {[
                         { id: "MTN_MOMO", label: "MTN Mobile Money" },
-                        { id: "MOOV_MONEY", label: "Moov Money" },
                         { id: "CELTIIS", label: "Celtiis Cash" },
                       ].map((pm) => (
                         <button
                           key={pm.id}
                           type="button"
-                          onClick={() => setPaymentMethod(pm.id as "MTN_MOMO" | "MOOV_MONEY" | "CELTIIS")}
+                          onClick={() => setPaymentMethod(pm.id as "MTN_MOMO" | "CELTIIS")}
                           className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-bold transition ${
                             paymentMethod === pm.id
                               ? "border-[#0E0E10] bg-[#0E0E10] text-white dark:border-white dark:bg-white dark:text-[#0E0E10]"
@@ -227,16 +221,15 @@ export default function DonatePage() {
                     <div className="mt-4 rounded-2xl border border-[#E11D48]/30 bg-[#FFF1F2] p-4 dark:bg-[#E11D48]/10">
                       <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#E11D48]">
                         {t("NUMÉRO OFFICIEL DE DÉPÔT", "OFFICIAL DEPOSIT NUMBER")} —{" "}
-                        {paymentMethod.replace("_", " ")}
+                        {paymentMethod === "MTN_MOMO" ? "MTN MOBILE MONEY" : "CELTIIS CASH"}
                       </p>
-                      <p className="mt-1 font-display text-xl font-bold text-[#0E0E10] dark:text-white">
-                        {currentNumber ||
-                          t("Numéro officiel communiqué très prochainement", "Official number coming very soon")}
+                      <p className="mt-1.5 font-mono text-2xl font-bold tracking-wider text-[#0E0E10] dark:text-white">
+                        +229 {currentNumber}
                       </p>
                       <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-300">
                         {t(
-                          "Effectuez votre dépôt directement sur ce numéro puis validez ce formulaire pour obtenir votre reçu officiel PDF.",
-                          "Send your deposit directly to this number, then submit this form to receive your official PDF receipt."
+                          "Effectuez votre dépôt directement sur ce numéro (officiel de l'affiche du 1er don) puis validez ce formulaire pour générer votre attestation PDF.",
+                          "Send your deposit directly to this official number, then submit this form to receive your official PDF receipt."
                         )}
                       </p>
                     </div>
@@ -497,14 +490,13 @@ export default function DonatePage() {
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-neutral-400">
               {t(
-                "Dépôts directs sur nos numéros officiels MTN Mobile Money, Moov Money et Celtiis Cash. Aucune inscription requise.",
-                "Direct deposits to our official MTN Mobile Money, Moov Money, and Celtiis Cash numbers. Zero account required."
+                "Dépôts directs sur nos numéros officiels MTN Mobile Money et Celtiis Cash. Aucune inscription requise.",
+                "Direct deposits to our official MTN Mobile Money and Celtiis Cash numbers. Zero account required."
               )}
             </p>
             <div className="mt-4 space-y-2 border-t border-white/10 pt-4 font-mono text-[11px]">
-              <p>MTN : <span className="text-[#E11D48]">{numbers.mtnNumber || "Bientôt publié"}</span></p>
-              <p>Moov : <span className="text-[#E11D48]">{numbers.moovNumber || "Bientôt publié"}</span></p>
-              <p>Celtiis : <span className="text-[#E11D48]">{numbers.celtiisNumber || "Bientôt publié"}</span></p>
+              <p>MTN : <span className="font-bold text-[#E11D48]">+229 {numbers.mtnNumber}</span></p>
+              <p>Celtiis : <span className="font-bold text-[#E11D48]">+229 {numbers.celtiisNumber}</span></p>
             </div>
             <Link href="/transparence" className="mt-5 inline-block font-mono text-[11px] text-[#E11D48] underline">
               {t("Consulter nos documents officiels →", "View official documents →")}

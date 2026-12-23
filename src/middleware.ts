@@ -23,7 +23,23 @@ export function middleware(req: NextRequest) {
       res.headers.set("X-Robots-Tag", "noindex, nofollow");
       return res;
     }
-    return NextResponse.next();
+    if (pathname.startsWith(`${secretPath}/`)) {
+      const url = req.nextUrl.clone();
+      url.pathname = pathname.replace(secretPath, "/admin");
+      const res = NextResponse.rewrite(url);
+      res.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return res;
+    }
+    if (!pathname.startsWith("/admin")) {
+      const url = req.nextUrl.clone();
+      url.pathname = `/admin${pathname}`;
+      const res = NextResponse.rewrite(url);
+      res.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return res;
+    }
+    const res = NextResponse.next();
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return res;
   }
 
   // Private secret path rewrite -> internal /admin

@@ -56,8 +56,8 @@ export async function POST(req: NextRequest) {
     const paymentMethod: PaymentMethod =
       type === "IN_KIND"
         ? "IN_KIND"
-        : ["MTN_MOMO", "MOOV_MONEY", "CELTIIS"].includes(body.paymentMethod)
-          ? body.paymentMethod
+        : body.paymentMethod === "CELTIIS"
+          ? "CELTIIS"
           : "MTN_MOMO";
 
     if (!donorName) {
@@ -128,4 +128,17 @@ export async function POST(req: NextRequest) {
     console.error("Donation error:", err);
     return NextResponse.json({ error: "Erreur lors de l'enregistrement du don." }, { status: 500 });
   }
+}
+
+export async function PATCH(req: NextRequest) {
+  const session = await getCurrentSession();
+  if (!session || !hasPermission(session.role, "donations:write")) {
+    return NextResponse.json({ error: "Accès non autorisé." }, { status: 403 });
+  }
+  const { id, status } = await req.json();
+  if (!id || !["PENDING", "COMPLETED", "COLLECTED", "DISTRIBUTED"].includes(status)) {
+    return NextResponse.json({ error: "Statut invalide." }, { status: 400 });
+  }
+  const updated = await prisma.donation.update({ where: { id }, data: { status } });
+  return NextResponse.json({ donation: updated });
 }

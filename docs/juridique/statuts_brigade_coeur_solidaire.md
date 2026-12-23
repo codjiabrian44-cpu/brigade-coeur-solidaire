@@ -6,7 +6,7 @@ Article 1 - Constitution et cadre juridique : Il est cree, entre les personnes p
 
 Article 2 - Denomination et sigle : L'association prend la denomination officielle de : "BRIGADE COEUR SOLIDAIRE", ayant pour sigle "BCS".
 
-Article 3 - Devise et embleme : La devise de l'association est : "Agir avec le coeur, prouver par les faits - Solidarite, Transparence, Dignité". Son embleme officiel est constitue d'un coeur geometrique carmin traverse d'un ruban d'unite ivoire sur fond encre.
+Article 3 - Devise et embleme : La devise de l'association est : "Un vetement, un sourire — Un coeur, un geste, un sourire". Son embleme officiel est constitue d'un coeur geometrique carmin traverse d'un ruban d'unite ivoire sur fond encre.
 
 Article 4 - Siege social : Le siege social de l'association est fixe a Abomey-Calavi, Quartier [Quartier / Rue / Carre a completer], Departement de l'Atlantique, Republique du Benin. Il peut etre transfere en tout autre lieu du territoire national sur decision du Bureau Executif, soumise a la ratification de la plus prochaine Assemblee Generale.
 
@@ -14,12 +14,12 @@ Article 5 - Duree et champ territorial : L'association est constituee pour une d
 
 ## TITRE II : OBJET SOCIAL - MISSIONS - MOYENS D'ACTION
 
-Article 6 - Objet humanitaire : La Brigade Coeur Solidaire a pour objet principal de promouvoir la solidarite citoyenne active et d'apporter une assistance concrete, reguliere et transparente aux enfants vulnerables, aux orphelinats, aux centres d'accueil et aux familles en situation de precarite au Benin.
+Article 6 - Objet humanitaire et public beneficiaire : La Brigade Coeur Solidaire a pour objet principal de promouvoir la solidarite citoyenne active et d'apporter une assistance concrete, reguliere et transparente a l'ensemble des couches sociales vulnerables au Benin. Si son action inaugurale du 22 novembre 2026 a beneficie aux enfants d'un orphelinat, l'association n'entend pas limiter son action aux seuls orphelins : elle aspire a soutenir les enfants vulnerables et orphelins, les familles et foyers en situation de precarite, les veuves et meres isolees, les personnes agees en detresse, les personnes en situation de handicap, les malades demunis ainsi que les jeunes et eleves defavorises.
 
 Article 7 - Missions specifiques : Pour atteindre son objet, l'association se donne notamment pour missions :
-1. D'organiser des collectes transparentes de dons financiers (par Mobile Money : MTN, Moov, Celtiis et comptes officiels) et de dons en nature (vivres, vetements, fournitures scolaires, produits d'hygiene et kits de sante) ;
-2. D'accompagner durablement des structures beneficiaires partenaires, a l'instar de l'Orphelinat La Cite des Anges sis a Adovie (Abomey-Calavi), beneficiaire de la premiere action officielle du 22 novembre 2026 ;
-3. De developper des programmes collectifs de parrainage (education, nutrition, hygiene) dans le strict respect de la dignite et de la protection des enfants ;
+1. D'organiser des collectes transparentes de dons financiers (exclusivement par MTN Mobile Money au 01 90 63 47 71 et Celtiis Cash au 01 40 14 90 74, puis compte bancaire / Tresor Public) et de dons en nature (vivres, vetements, fournitures scolaires, produits d'hygiene) au profit de toutes les couches vulnerables ;
+2. D'accompagner durablement des structures et communautes beneficiaires partenaires (orphelinats, centres sociaux, associations de quartiers, foyers demunis, maisons d'accueil), a l'instar de l'Orphelinat La Cite des Anges sis a Adovie (Abomey-Calavi), beneficiaire de la premiere action officielle du 22 novembre 2026 ;
+3. De developper des programmes collectifs de parrainage et d'entraide (education, nutrition, hygiene, soutien social) dans le strict respect de la dignite humaine ;
 4. De sensibiliser la jeunesse a l'engagement citoyen, au benevolat responsable et a la culture de la redevabilite.
 
 Article 8 - Moyens d'action : L'association met en oeuvre ses missions par des campagnes de mobilisation communautaire et numerique (site officiel, TikTok, Facebook), des conventions et autorisations ecrites prealables avec chaque structure partenaire, l'organisation de journees solidaires, ainsi que la publication ouverte de ses justificatifs et bilans d'activites.
@@ -55,14 +55,17 @@ Article 15 - Assemblee Generale Ordinaire (AGO) : L'AGO regroupe l'ensemble des 
 
 Article 16 - Assemblee Generale Extraordinaire (AGE) : L'AGE peut etre convoquee a tout moment par le President, a la majorite des deux tiers (2/3) du Bureau Executif, ou a la demande ecrite d'au moins un tiers (1/3) des membres actifs. Elle est seule competente pour modifier les Statuts, prononcer la dissolution ou decider la fusion de l'association, a la majorite qualifiee des deux tiers (2/3) des membres presents.
 
-Article 17 - Composition et mandat du Bureau Executif : Le Bureau Executif est elu par l'Assemblee Generale pour un mandat de deux (2) ans renouvelable. Il est compose de sept (7) postes cles :
-1. Un(e) President(e) & Initiateur ;
-2. Un(e) Vice-President(e) ;
-3. Un(e) Charge(e) du Pole Administration (Secretaire General) ;
-4. Un(e) Tresorier(e) General(e) (assiste eventuellement d'un Adjoint) ;
-5. Un(e) Porte-Parole & Charge(e) de Communication ;
-6. Un(e) Charge(e) du Pole Innovation & Digital ;
-7. Un(e) Charge(e) du Pole Terrain & Logistique.
+Article 17 - Composition et mandat du Bureau Executif (10 roles structurels) : Le Bureau Executif et les responsables de poles sont elus par l'Assemblee Generale pour un mandat de deux (2) ans renouvelable. L'organisation comprend dix (10) roles distincts :
+1. President & Initiateur (AFFO Abdul-Shafik) ;
+2. Vice-President(e) & Coordination (AWUTEY Kafuy) ;
+3. CTO — Directeur Technique & Innovation (Brian CODJIA) ;
+4. Tresorier General ;
+5. Secretaire General / Charge du Pole Administration ;
+6. Porte-Parole & Charge de Communication (AWUTEY Chadia) ;
+7. Responsable Terrain & Logistique ;
+8. Charge Partenariats & Mecenat ;
+9. Responsable Benevoles & Communaute ;
+10. Commissaire aux Comptes & Conformite (organe de controle independant).
 
 Article 18 - Attributions principales du Bureau Executif :
 - Le President (AFFO Abdul-Shafik) : represente l'association dans tous les actes de la vie civile et juridique, ordonnance les depenses, preside les reunions et signe les conventions officielles ;
@@ -71,7 +74,7 @@ Article 18 - Attributions principales du Bureau Executif :
 - Le Tresorier General : encaisse les cotisations hebdomadaires (500 FCFA) et les dons, tient une comptabilite reguliere, co-signe tout retrait bancaire ou au Tresor Public avec le President, et presente le bilan financier annuel ;
 - La Porte-Parole (AWUTEY Chadia) : porte la communication officielle, gere les relations presse et l'image publique ;
 - Le Charge du Pole Innovation (Brian CODJIA) : administre la plateforme numerique officielle, garantit la securite informatique, les outils de tracabilite et l'audit des acces ;
-- Le Charge du Pole Terrain : organise la logistique des collectes en nature, evalue les besoins des orphelinats et supervise les remises.
+- Le Charge du Pole Terrain : organise la logistique des collectes en nature, evalue les besoins des structures et communautes vulnerables (orphelinats, familles, centres sociaux) et supervise les remises.
 
 Article 19 - Gratuité des fonctions : Les fonctions des membres du Bureau Executif sont strictement benevoles. Seuls les frais de mission dument justifies et prealablement approuves peuvent donner lieu a remboursement sur pieces comptables.
 
@@ -81,7 +84,7 @@ Article 20 - Commissariat aux Comptes : L'Assemblee Generale designe un (1) ou d
 
 Article 21 - Origine des ressources : Les ressources de la Brigade Coeur Solidaire proviennent :
 1. Des cotisations hebdomadaires obligatoires des membres actifs (500 FCFA par semaine) ;
-2. Des dons manuels, dons financiers par Mobile Money (MTN Mobile Money, Moov Money, Celtiis Cash) et dons en nature ;
+2. Des dons manuels, dons financiers par Mobile Money (MTN Mobile Money : 01 90 63 47 71 et Celtiis Cash : 01 40 14 90 74 uniquement pour le moment) et dons en nature ;
 3. Des contributions issues des programmes de parrainage collectif ;
 4. Des subventions publiques, appuis d'ONG ou partenariats d'entreprises conformes aux lois de la Republique du Benin ;
 5. Des recettes issues d'activites de mobilisation solidaires autorisees par la loi.
