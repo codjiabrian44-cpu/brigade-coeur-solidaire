@@ -10,11 +10,13 @@ import {
   Download,
   ArrowUpRight,
   Lock,
+  KeyRound,
 } from "lucide-react";
 import { ROLES_CATALOG } from "@/lib/rbac";
 import { useAdminWorkspace } from "@/components/admin/useAdminWorkspace";
 import { RoleWorkspaceShell, WorkspaceNavItem } from "@/components/admin/RoleWorkspaceShell";
 import { CtoUsersPanel } from "@/components/admin/CtoUsersPanel";
+import { CtoMyAccountPanel } from "@/components/admin/CtoMyAccountPanel";
 import { SiteSettingsEditor } from "@/components/admin/SiteSettingsEditor";
 
 export default function CtoRolePage() {
@@ -31,6 +33,7 @@ export default function CtoRolePage() {
 
   const sections: WorkspaceNavItem[] = [
     { id: "roles", label: "Attribution des 10 Rôles", icon: Users, badge: ws.data?.users.length },
+    { id: "credentials", label: "Mon Compte & Emails", icon: KeyRound },
     { id: "settings", label: "Chiffres & MTN / Celtiis", icon: Sliders },
     { id: "architecture", label: "Matrice RBAC & Infra", icon: Terminal, badge: 10 },
     { id: "audit", label: "Sécurité & Exports", icon: ShieldCheck, badge: ws.data?.auditLogs.length },
@@ -79,6 +82,10 @@ export default function CtoRolePage() {
     >
       {ws.data && section === "roles" && (
         <CtoUsersPanel data={ws.data} roleHref={ws.roleHref} onRefresh={ws.refresh} />
+      )}
+
+      {ws.data && section === "credentials" && (
+        <CtoMyAccountPanel data={ws.data} onRefresh={ws.refresh} />
       )}
 
       {ws.data && section === "settings" && (

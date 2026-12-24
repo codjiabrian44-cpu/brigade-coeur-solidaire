@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { getCurrentSession } from "@/lib/auth";
+import { getCurrentSession, createSessionToken, SESSION_COOKIE } from "@/lib/auth";
 import { hasPermission, ROLES_CATALOG } from "@/lib/rbac";
 import { recordAuditLog } from "@/lib/audit";
 
@@ -93,7 +93,13 @@ export async function PATCH(req: NextRequest) {
     if (body.title !== undefined) data.title = String(body.title).trim();
     if (body.phone !== undefined) data.phone = String(body.phone).trim();
     if (body.active !== undefined) data.active = Boolean(body.active);
-    if (body.password && String(body.password).trim().length >= 6) {
+    if (body.password !== undefined && String(body.password).trim().length > 0) {
+      if (String(body.password).trim().length < 6) {
+        return NextResponse.json(
+          { error: "Le nouveau mot de passe doit contenir au moins 6 caractères." },
+          { status: 400 }
+        );
+      }
       data.passwordHash = await bcrypt.hash(String(body.password).trim(), 10);
     }
 
@@ -105,14 +111,36 @@ export async function PATCH(req: NextRequest) {
 
     await recordAuditLog({
       userId: session.userId,
-      userEmail: session.email,
-      action: "ASSIGN_UPDATE_ROLE",
+      userEmail: user.id === session.userId ? user.email : session.email,
+      action: user.id === session.userId ? "UPDATE_OWN_CREDENTIALS" : "ASSIGN_UPDATE_ROLE",
       entity: "User",
       entityId: user.id,
-      details: `${user.name} -> ${user.role} (${user.active ? "actif" : "désactivé"})`,
+      details: `${user.name} -> ${user.role} (${user.email}, ${user.active ? "actif" : "désactivé"})${data.passwordHash ? " [mdp modifié]" : ""}`,
     });
 
-    return NextResponse.json({ user });
+    const res = NextResponse.json({ user });
+
+    // If the logged-in CTO/President updated their OWN email, name, or role, refresh the session cookie immediately!
+    if (user.id === session.userId) {
+      const freshToken = await createSessionToken({
+        userId: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+      });
+      const isHttps =
+        req.headers.get("x-forwarded-proto") === "https" ||
+        req.nextUrl.protocol === "https:";
+      res.cookies.set(SESSION_COOKIE, freshToken, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production" && isHttps,
+        path: "/",
+        maxAge: 60 * 60 * 24 * 7,
+      });
+    }
+
+    return res;
   } catch (err) {
     console.error("Update user error:", err);
     return NextResponse.json({ error: "Erreur lors de la mise à jour du compte." }, { status: 400 });

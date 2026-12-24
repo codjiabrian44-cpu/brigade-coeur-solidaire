@@ -110,6 +110,13 @@ async function main() {
   });
 
   for (const u of roleUsers) {
+    // Never recreate a default role account or default password if a user already holds this role
+    // (protects emails & passwords changed by the CTO from his portal across future redeploys!)
+    const existingRoleHolder = await prisma.user.findFirst({
+      where: { role: u.role },
+    });
+    if (existingRoleHolder) continue;
+
     await prisma.user.upsert({
       where: { email: u.email },
       update: { role: u.role, title: u.title, ...(u.phone ? { phone: u.phone } : {}) },
