@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Download, FileText, Heart } from "lucide-reac
 import { useI18n } from "@/lib/i18n";
 import { TEAM_MEMBERS, OFFICIAL_DOCUMENTS, OFFICIAL_ENDORSEMENT, SOCIAL_LINKS } from "@/lib/site-data";
 import { Reveal, SectionIndex, Magnetic } from "@/components/MotionPrimitives";
+import { TeamAvatar } from "@/components/TeamAvatar";
 
 interface HomeClientProps {
   stats: {
@@ -360,8 +361,13 @@ export function HomeClient({ stats, featuredAction, articles, donorWall }: HomeC
               <div className="group flex h-full flex-col justify-between rounded-2xl border hairline bg-white p-6 transition hover:border-[#E11D48] dark:bg-[#141417]">
                 <div>
                   <div className="flex items-center justify-between">
+                    <TeamAvatar
+                      slug={member.photoSlug}
+                      name={member.name}
+                      initials={member.initials}
+                      size="sm"
+                    />
                     <span className="font-mono text-[11px] text-neutral-400">0{idx + 1}</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-neutral-300 transition group-hover:bg-[#E11D48]" />
                   </div>
                   <h3 className="mt-5 font-display text-xl font-semibold">{member.name}</h3>
                   <p className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#E11D48]">

@@ -77,10 +77,11 @@ export const TEAM_MEMBERS = [
     poleFr: "Direction",
     poleEn: "Leadership",
     initials: "AS",
+    photoSlug: "affo-shafik",
     bioFr:
-      "Initiateur de la Brigade Cœur Solidaire, il porte la vision d'une solidarité de proximité transparente et concrète auprès des enfants.",
+      "Initiateur de la Brigade Cœur Solidaire, il porte la vision d'une solidarité de proximité transparente et concrète auprès de toutes les couches vulnérables.",
     bioEn:
-      "Founder of Brigade Cœur Solidaire, carrying a vision of transparent, direct grassroots solidarity for children.",
+      "Founder of Brigade Cœur Solidaire, carrying a vision of transparent, direct grassroots solidarity for all vulnerable communities.",
   },
   {
     name: "AWUTEY Kafuy",
@@ -89,6 +90,7 @@ export const TEAM_MEMBERS = [
     poleFr: "Coordination & Finances",
     poleEn: "Coordination & Finance",
     initials: "AK",
+    photoSlug: "awutey-kafuy",
     bioFr:
       "Accompagne la coordination des opérations associatives, la structuration des partenariats et le suivi rigoureux des ressources.",
     bioEn:
@@ -101,6 +103,7 @@ export const TEAM_MEMBERS = [
     poleFr: "Communication",
     poleEn: "Communication",
     initials: "AC",
+    photoSlug: "awutey-chadia",
     bioFr:
       "Représente la voix de l'association auprès du public, des structures partenaires et sur les réseaux sociaux.",
     bioEn:
@@ -113,6 +116,7 @@ export const TEAM_MEMBERS = [
     poleFr: "Technique & Innovation",
     poleEn: "Tech & Innovation",
     initials: "BC",
+    photoSlug: "brian-codjia",
     bioFr:
       "Pilote l'architecture technique, la plateforme numérique, la sécurité des accès par rôle et les outils de transparence de la Brigade.",
     bioEn:

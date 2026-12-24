@@ -4,6 +4,7 @@ import { verifyAntiSpam } from "@/lib/spam";
 import { getCurrentSession } from "@/lib/auth";
 import { hasPermission } from "@/lib/rbac";
 import { recordAuditLog } from "@/lib/audit";
+import { sendEmail } from "@/lib/mailer";
 
 export async function GET() {
   const session = await getCurrentSession();
@@ -52,6 +53,13 @@ export async function POST(req: NextRequest) {
         motivation,
         status: "PENDING",
       },
+    });
+
+    const settings = await prisma.siteSettings.findUnique({ where: { id: "main" } });
+    void sendEmail({
+      to: settings?.officialEmail || "abdulshaf76@gmail.com",
+      subject: `[Nouvelle candidature bénévole] ${fullName} — Pôle ${pole}`,
+      html: `<p>Nouvelle candidature reçue :</p><ul><li><strong>Nom :</strong> ${fullName}</li><li><strong>Email :</strong> ${email}</li><li><strong>Téléphone :</strong> ${phone}</li><li><strong>Pôle :</strong> ${pole}</li><li><strong>Motivation :</strong> ${motivation}</li></ul>`,
     });
 
     return NextResponse.json({ volunteer }, { status: 201 });

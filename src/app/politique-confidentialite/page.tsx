@@ -2,37 +2,52 @@ import React from "react";
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-14 sm:px-6 lg:px-8">
-      <h1 className="font-display text-4xl font-bold text-[#1B4D3E] dark:text-emerald-100">
-        Politique de Confidentialité & Protection des Données
-      </h1>
-      <section className="space-y-2 text-sm leading-relaxed text-stone-700 dark:text-stone-300">
-        <h2 className="font-display text-xl font-bold text-stone-900 dark:text-white">
-          1. Collecte des données
+    <div className="mx-auto max-w-4xl space-y-8 px-4 py-14 sm:px-6 lg:px-8">
+      <div className="border-b hairline pb-6">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E11D48]">
+          PROTECTION DES DONNÉES · CODE DU NUMÉRIQUE (BÉNIN)
+        </p>
+        <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+          Politique de Confidentialité
+        </h1>
+      </div>
+
+      <section className="space-y-2.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <h2 className="font-display text-xl font-semibold text-[#0E0E10] dark:text-white">
+          1. Collecte strictement nécessaire
         </h2>
         <p>
-          La Brigade Cœur Solidaire collecte uniquement les données strictement nécessaires à
-          l&apos;émission des reçus de don, à la gestion des candidatures bénévoles, à l&apos;inscription aux
-          événements et à l&apos;envoi de la lettre d&apos;information, conformément aux réglementations
-          locales en vigueur (Code du Numérique du Bénin / APDP).
+          La Brigade Cœur Solidaire collecte uniquement les données nécessaires à l&apos;émission des
+          attestations de don PDF, à la récupération terrain des dons en nature (numéro de téléphone
+          et localisation), à l&apos;étude des candidatures bénévoles, à l&apos;inscription aux événements et
+          à l&apos;envoi de la lettre d&apos;information, dans le respect du Code du Numérique en République
+          du Bénin (APDP).
         </p>
       </section>
-      <section className="space-y-2 text-sm leading-relaxed text-stone-700 dark:text-stone-300">
-        <h2 className="font-display text-xl font-bold text-stone-900 dark:text-white">
-          2. Consentement & Mur des donateurs
+
+      <section className="space-y-2.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <h2 className="font-display text-xl font-semibold text-[#0E0E10] dark:text-white">
+          2. Consentement, confidentialité &amp; absence de compte public
         </h2>
         <p>
-          Aucun nom de donateur n&apos;est affiché publiquement sans son consentement explicite coché
-          lors du don. Les données ne sont jamais vendues ni cédées à des tiers commerciaux.
+          Les visiteurs et donateurs n&apos;ont aucun compte à créer. Aucun nom de donateur n&apos;apparaît sur
+          le Mur des donateurs sans son consentement explicite. Les numéros de téléphone et adresses
+          communiqués pour un don en nature ne sont accessibles qu&apos;aux responsables habilités du
+          Bureau (RBAC) et ne sont jamais vendus ni cédés à des tiers.
         </p>
       </section>
-      <section className="space-y-2 text-sm leading-relaxed text-stone-700 dark:text-stone-300">
-        <h2 className="font-display text-xl font-bold text-stone-900 dark:text-white">
-          3. Vos droits
+
+      <section className="space-y-2.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <h2 className="font-display text-xl font-semibold text-[#0E0E10] dark:text-white">
+          3. Exercice de vos droits
         </h2>
         <p>
           Vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos données
-          personnelles en écrivant à <strong>contact@brigadecoeursolidaire.org</strong>.
+          personnelles à tout moment en écrivant à{" "}
+          <a href="mailto:abdulshaf76@gmail.com" className="font-mono text-[#E11D48] hover:underline">
+            abdulshaf76@gmail.com
+          </a>
+          .
         </p>
       </section>
     </div>

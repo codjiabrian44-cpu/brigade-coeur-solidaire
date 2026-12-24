@@ -6,6 +6,7 @@ import { Download, ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { TEAM_MEMBERS, POLES, OFFICIAL_DOCUMENTS } from "@/lib/site-data";
 import { SectionIndex, Reveal } from "@/components/MotionPrimitives";
+import { TeamAvatar } from "@/components/TeamAvatar";
 
 export default function AboutPage() {
   const { t } = useI18n();
@@ -76,9 +77,12 @@ export default function AboutPage() {
             <Reveal key={m.name} delay={i * 0.06}>
               <div className="flex h-full flex-col justify-between rounded-2xl border hairline bg-white p-6 dark:bg-[#121214]">
                 <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#111111] font-display text-sm font-semibold text-white dark:bg-white dark:text-[#111111]">
-                    {m.initials}
-                  </div>
+                  <TeamAvatar
+                    slug={m.photoSlug}
+                    name={m.name}
+                    initials={m.initials}
+                    size="md"
+                  />
                   <h3 className="mt-4 font-display text-lg font-semibold">{m.name}</h3>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-[#E11D48]">
                     {t(m.roleFr, m.roleEn)}

@@ -4,6 +4,7 @@ import { processDonationPayment, PaymentMethod } from "@/lib/payments";
 import { verifyAntiSpam } from "@/lib/spam";
 import { getCurrentSession } from "@/lib/auth";
 import { hasPermission } from "@/lib/rbac";
+import { sendEmail, getPublicBaseUrl } from "@/lib/mailer";
 
 export async function GET(req: NextRequest) {
   const wallOnly = req.nextUrl.searchParams.get("wall") === "true";
@@ -116,11 +117,32 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    const receiptUrl = `/api/donations/${donation.id}/receipt`;
+    const baseUrl = getPublicBaseUrl();
+
+    // Non-blocking optional email notifications (only active when RESEND_API_KEY is configured)
+    if (donorEmail) {
+      void sendEmail({
+        to: donorEmail,
+        subject: `Reçu officiel ${receiptNumber} — Brigade Cœur Solidaire`,
+        html: `<p>Bonjour ${donorName},</p><p>Merci infiniment pour votre don (${type === "CASH" ? `${amount.toLocaleString("fr-FR")} FCFA via ${paymentMethod}` : `Don en nature — ${donation.inKindCategory || "Biens"}`}).</p><p>Référence : <strong>${receiptNumber}</strong></p><p><a href="${baseUrl}${receiptUrl}">Télécharger votre attestation PDF officielle</a></p><p>— Brigade Cœur Solidaire</p>`,
+      });
+    }
+    if (type === "IN_KIND") {
+      const settings = await prisma.siteSettings.findUnique({ where: { id: "main" } });
+      const adminEmail = settings?.officialEmail || "abdulshaf76@gmail.com";
+      void sendEmail({
+        to: adminEmail,
+        subject: `[Don en nature à collecter] ${receiptNumber} — ${donorName}`,
+        html: `<p>Nouveau don en nature déclaré :</p><ul><li><strong>Donateur :</strong> ${donorName}</li><li><strong>Téléphone :</strong> ${donorPhone || "—"}</li><li><strong>Localisation :</strong> ${donorLocation || "—"}</li><li><strong>Catégorie :</strong> ${donation.inKindCategory || "—"}</li><li><strong>Détails :</strong> ${donation.inKindDetails || "—"}</li></ul>`,
+      });
+    }
+
     return NextResponse.json(
       {
         donation,
         payment,
-        receiptUrl: `/api/donations/${donation.id}/receipt`,
+        receiptUrl,
       },
       { status: 201 }
     );
